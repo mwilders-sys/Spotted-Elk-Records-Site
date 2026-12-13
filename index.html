@@ -164,6 +164,12 @@
   .reader{display:grid;gap:1.25rem}
   @media(min-width:900px){.reader{grid-template-columns:1.7fr 1fr;align-items:start}}
   .reader-bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+  #record-return:not([hidden]){display:inline-flex;margin-bottom:.75rem}
+  #record-return[hidden]{display:none}
+  #record-search{background:var(--surface-2);color:var(--ivory);border:1px solid var(--line);border-radius:8px;padding:.55rem .75rem;font:inherit;max-width:100%}
+  #record-search-status{margin:.25rem 0 0;color:var(--muted);font-size:.8125rem}
+  .family-group > .family-jump button{white-space:normal;text-align:left}
+  #browse-families, #reader{scroll-margin-top:5rem}
   .reader-bar label{font-size:.8125rem;color:var(--muted);display:block;margin-bottom:.25rem}
   select{background:var(--surface-2);color:var(--ivory);border:1px solid var(--line);border-radius:8px;padding:.55rem .75rem;font:inherit;font-size:.9375rem;max-width:100%}
   .book{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;perspective:1600px}
@@ -285,7 +291,7 @@
     <li><a href="#historical-note">Historical note</a></li>
     <li><a href="#compare">Which person?</a></li>
     <li><a href="#direct-line">Direct descent</a></li>
-    <li><a href="#kinship">Lakota kinship clusters</a></li>
+    <li><a href="#browse-families">Families</a></li>
     <li><a href="#claims">Public claims</a></li>
     <li><a href="#reader">Read the records</a></li>
   </ul>
@@ -309,6 +315,7 @@
         <ul>
           <li><a href="scans/jasper-spotted-elk-correspondence/Grey-Eagle-Society-recognition.pdf">Grey Eagle Society — Recognition of Jasper Spotted Elk Jr. as a direct lineal descendant of Chief Spotted Elk</a> (PDF)</li>
           <li><a href="scans/jasper-spotted-elk-correspondence/Wounded-Knee-Survivors-Association-recognition.pdf">Wounded Knee Survivors Association — Recognition of Jasper Spotted Elk Jr. as a direct lineal descendant of Chief Spotted Elk</a> (PDF)</li>
+          <li><a href="#record/crazy-horse-band-signatures/1">Survivors of the Crazy Horse Band — 1995 letter recognizing Jasper Spotted Elk and his sons as direct lineal descendants</a></li>
         </ul>
         <p>A Pine Ridge family descended from Wounded Knee survivors called themselves the Sitanka Tiwahe and publicly claimed direct descent from Spotted Elk, whom they called Chief Bigfoot. The records we’ve reviewed trace that family to Wounded Knee survivors. We have yet to find a record establishing their direct descent from Spotted Elk. As the claim circulated widely, it overshadowed the documented history of Spotted Elk’s lineal descendants. The Spotted Elk family reached out repeatedly to discuss the records and work through the differences, but each attempt was turned away.</p>
         <p>The first lock of Spotted Elk’s hair returned from Barre, Massachusetts, was part of the human remains of Calvin and Lily’s ancestor. It was released to Leonard Little Finger after a tribal court proceeding. In a 2011 affidavit, Judge Sidney Witt stated that Little Finger destroyed the hair despite a court order directing him to preserve it.</p>
@@ -322,6 +329,21 @@
         <li>Explore <a href="#direct-line">Chief Spotted Elk’s direct line</a> and the <a href="#kinship">Lakota kinship clusters</a>.</li>
         <li>Compare <a href="#claims">public claims</a> with the cited sources, or <a href="#reader">browse the available scans</a>.</li>
       </ol>
+    </div>
+  </section>
+
+  <section id="browse-families" aria-labelledby="browse-families-h">
+    <div class="wrap">
+      <h2 id="browse-families-h">Browse families</h2>
+      <nav class="family-jump" aria-label="Family charts">
+        <a href="#direct-line">Spotted Elk</a>
+        <a href="#family-he-crow">He Crow / Star Comes Out</a>
+        <a href="#family-james-pipe-on-head">Pipe on Head / Broken Nose / Bear Robe</a>
+        <a href="#family-little-finger">Little Finger</a>
+        <a href="#family-high-hawk">High Hawk</a>
+        <a href="#family-medicine-woman">Mousseau</a>
+        <a href="#family-blue-legs">Blue Legs</a>
+      </nav>
     </div>
   </section>
 
@@ -388,14 +410,7 @@
     <div class="wrap">
       <h2 id="kin-h">Lakota Kinship Clusters and Public Claims of Descent from Chief Spotted Elk</h2>
       <p class="lede">This section grew out of public claims of descent from Chief Spotted Elk made by members of the families discussed here. It also includes documented branches for comparison. The charts show how people appear in the records through parentage, marriage, stepfamily ties, and shared households. The Public Claims section identifies who made each reported claim, and what the records say about the family relationships.</p>
-      <nav class="family-jump" aria-label="Jump to a family section">
-        <a href="#family-he-crow">He Crow / Star Comes Out</a>
-        <a href="#family-james-pipe-on-head">Pipe on Head / Broken Nose / Bear Robe</a>
-        <a href="#family-little-finger">Little Finger / Yellow Horse / Mary Horse Woman</a>
-        <a href="#family-high-hawk">High Hawk</a>
-        <a href="#family-medicine-woman">Mousseau</a>
-        <a href="#family-blue-legs">Blue Legs</a>
-      </nav>
+
       <h3>Primary Source Documentary Evidence</h3>
       <p><strong>Archival source credit.</strong> The federal archival records used in this research were originally retrieved from the National Archives and Records Administration (NARA) at Kansas City.</p>
       <div class="descent-table-wrap" role="region" aria-label="Kinship and descent comparison" tabindex="0">
@@ -439,7 +454,13 @@
     <div class="wrap">
       <h2 id="reader-h">Read the records</h2>
       <p class="lede">Turn the pages, zoom in on details and copy a link to any page. Use the left and right arrow keys to turn pages.</p>
+      <a id="record-return" class="btn btn-ghost btn-sm" hidden>← Back to family chart</a>
       <div class="reader-bar">
+        <div>
+          <label for="record-search">Find a record by name or keyword</label>
+          <input type="search" id="record-search" placeholder="e.g., Straw Woman">
+          <p id="record-search-status" role="status"></p>
+        </div>
         <div>
           <label for="rec-select">Record</label>
           <select id="rec-select"></select>
@@ -1959,7 +1980,7 @@
           "source": "Collected census scans, 1894–1904"
         }
       ],
-      "source": "The August 4, 1922 Iron Heart estate letter identifies Yellow Horse as Iron Heart’s full brother and names Yellow Horse’s spouse and children. The August 9 reply identifies Horse Woman as Mrs. Black Eagle. The family tree identifies Broken Horn Bull and Black Corn as the brothers’ parents. Grace Black Eagle’s probate grandparents sheet leaves her paternal grandparents unnamed. Birth months and years come from the 1900 federal census extract. Death dates for Mary Horse Woman and Straw Woman come from the parent and grandparent sheets in Grace Black Eagle’s probate. The 1953 heirship order records John Little Finger’s death in 1952 at age 79. The census entries name Straw Woman as mother-in-law in Black Eagle No. 1’s household, where Horse Woman is listed as wife. Grace Black Eagle’s probate separately identifies Straw Woman as her maternal grandmother and names Mary Horse Woman as her mother. The census extracts use Straw Woman and Horse Woman. Grace’s probate uses Mary Horse Woman or Yellow Horse. Runs After, Chases and Chases Men appear in the working identification drawn from testimony and family research. Whether Medicine Woman recognized or used the name Straw Woman remains to be checked against the testimony. Her Looking Horse belongs to the disputed June 7, 1921 heirship inquiry and should be read in that context.",
+      "source": "The August 4, 1922 Iron Heart estate letter identifies Yellow Horse as Iron Heart’s full brother and names Yellow Horse’s spouse and children. The August 9 reply identifies Horse Woman as Mrs. Black Eagle. The family tree identifies Broken Horn Bull and Black Corn as the brothers’ parents. Grace Black Eagle’s probate lists both paternal grandparents as unknown. Her father was Yellow Horse, so the probate records his father and mother as unknown. Birth months and years come from the 1900 federal census extract. Death dates for Mary Horse Woman and Straw Woman come from the parent and grandparent sheets in Grace Black Eagle’s probate. The 1953 heirship order records John Little Finger’s death in 1952 at age 79. The census entries name Straw Woman as mother-in-law in Black Eagle No. 1’s household, where Horse Woman is listed as wife. Grace Black Eagle’s probate separately identifies Straw Woman as her maternal grandmother and names Mary Horse Woman as her mother. The census extracts use Straw Woman and Horse Woman. Grace’s probate uses Mary Horse Woman or Yellow Horse. Runs After, Chases and Chases Men appear in the working identification drawn from testimony and family research. Whether Medicine Woman recognized or used the name Straw Woman remains to be checked against the testimony. Her Looking Horse belongs to the disputed June 7, 1921 heirship inquiry and should be read in that context.",
       "familyGroup": "little-finger",
       "anchor": "john-little-finger-family",
       "documentLink": {
@@ -3009,7 +3030,7 @@
     {
       "claim": "In his July 1990 National Park Service interview, Leonard Little Finger said, “my grandfather, John Little Finger, is a direct descendent from Chief Big Foot”. The transcript adds in brackets that Yellow Horse, identified there as Big Foot’s son, was John’s father. Documentaries and newspaper accounts also describe him as a descendant. The submitted Little Finger family tree traces the claimed descent through Yellow Horse. In March 1998, Associated Press reporter Sharon Cohen identified Chief Big Foot as Leonard’s great-great-grandfather. That relationship appears in the reporter’s narration.",
       "appeared": "July 1990 — Leonard made the descent statement in the NPS interview. The transcript heading gives July 14 and its introduction gives July 24.\nMarch 22, 1998 — Associated Press reporter Sharon Cohen described Leonard as Chief Big Foot’s great-great-grandson.\n2004–2005 — Publicity for Dirk Rohrbach and Peter Hinz-Rosin’s Der letzte Häuptling repeated that relationship.\nAugust 2008 — The Sacred Hoop School release, listing Leonard as the press contact, identified him as Chief Big Foot’s great-great-grandson and announced the August 22 dedication.\nApril 2017 — The Dawes County Journal described Leonard as a great-great-grandson.\nJuly 17, 2022 — The Washington Post described Leonard as a descendant of Chief Big Foot.",
-      "recordSays": "The family traces Leonard through Wallace Little Finger and John Little Finger, whose parents were Yellow Horse and Mary Horse Woman. The Spotted Elk Tiwahe’s reading of the probate testimony identifies Turtle Bear as a grandfather in John’s kinship cluster. The family tree shows Broken Horn Bull as the father of Yellow Horse and Iron Heart. Grace Black Eagle’s probate grandparents sheet leaves her paternal grandparents unnamed. The August 1922 letters document the Yellow Horse and Horse Woman family group. In his 1990 National Park Service interview, Leonard described Yellow Horse as a name passed down on his paternal side across seven generations. He said his grandfather, father and son carried it, and estimated that it might go back to the early or mid-1600s. In the interview Leonard names John Little Finger as his paternal grandfather and describes John traveling with Big Foot’s band. Because he describes Yellow Horse as a name used by several generations, the name alone leaves open which man was meant in the claimed line to Chief Spotted Elk. The August 4, 1922 letter identifies a specific Yellow Horse as John Little Finger’s father and Iron Heart’s full brother.",
+      "recordSays": "The family traces Leonard through Wallace Little Finger and John Little Finger, whose parents were Yellow Horse and Mary Horse Woman. The Spotted Elk Tiwahe’s reading of the probate testimony identifies Turtle Bear as a grandfather in John’s kinship cluster. The family tree shows Broken Horn Bull as the father of Yellow Horse and Iron Heart. Grace Black Eagle’s probate lists both paternal grandparents as unknown. Her father was Yellow Horse, so the probate records his father and mother as unknown. The August 1922 letters document the Yellow Horse and Horse Woman family group. In his 1990 National Park Service interview, Leonard described Yellow Horse as a name passed down on his paternal side across seven generations. He said his grandfather, father and son carried it, and estimated that it might go back to the early or mid-1600s. In the interview Leonard names John Little Finger as his paternal grandfather and describes John traveling with Big Foot’s band. Because he describes Yellow Horse as a name used by several generations, the name alone leaves open which man was meant in the claimed line to Chief Spotted Elk. The August 4, 1922 letter identifies a specific Yellow Horse as John Little Finger’s father and Iron Heart’s full brother.",
       "source": "John Little Finger and Grace Black Eagle probate records, William High Hawk probate testimony, and the August 4 and August 9, 1922 agency letters. National Park Service, Wounded Knee nomination, Leonard Little Finger interview, continuation sheet, section 8, pp. 29 and 33.",
       "record": "grace-black-eagle-probate",
       "person": "Leonard Little Finger",
@@ -3284,7 +3305,7 @@
         {
           "src": "./scans/high-hawk-correspondence/page-5.jpg",
           "caption": "Edward S. Stewart to M. E. Gorman, April 29, 1921",
-          "lookFor": "Item 2 records Ayuhetepewin, Waits For Her, and Lucinda Pipe On Head as reportedly the same person. Item 3 describes He Crow as William High Hawk’s full brother. Item 4 identifies Stanley Red Feather and Louisa Weasel Bear as witnesses who claimed no interest in the estate."
+          "lookFor": "Stewart reports that Ayuhetepewin, Waits For Her, and Lucinda Pipe On Head were said to be the same person. He calls He Crow William High Hawk’s full brother and names two daughters of He Crow, White Man Comes in Sight and White Cow Goes Out. Stanley Red Feather and Louisa Weasel Bear testified as witnesses and claimed no interest in the estate."
         }
       ]
     },
@@ -3356,7 +3377,7 @@
         {
           "src": "./scans/high-hawk-will-and-gorman/page-2.jpg",
           "caption": "M. E. Gorman to Edward S. Stewart, January 25, 1919",
-          "lookFor": "Gorman asks for witnesses who knew William’s family history and discusses Waits For Her, Saves Life, and No Ears. Read the reported relationships alongside the later testimony."
+          "lookFor": "Gorman identifies Saves Life, allottee No. 1918, as the mother of George and Thomas Blue Legs and Nancy Little White Man. He reports that No Ears was their father and was said to be William High Hawk’s brother. He also reports that Waits For Her was known as Mrs. Butt of Horn and asks for witnesses and certified copies of the Saves Life findings."
         }
       ]
     },
@@ -3368,13 +3389,13 @@
       "pages": [
         {
           "src": "./scans/little-finger-probate-records/page-1.png",
-          "caption": "Grace Black Eagle probate · Page 19 · Parents",
-          "lookFor": "The parents section names Yellow Horse and Mary Horse Woman, also recorded as Mary Yellow Horse. The brothers and sisters section refers readers to Mary Horse Woman’s probate, CR-2264."
+          "caption": "Grace Black Eagle probate · Page 19 · Parents (redacted copy)",
+          "lookFor": "The parents section names Yellow Horse as Grace’s father and gives her mother’s name as “Mary Horse Woman or Yellow Horse.” The grandparents sheet records Yellow Horse’s parents as unknown. The brothers and sisters section refers readers to Mary Horse Woman’s probate. The public scan obscures the probate and allotment references and fax number."
         },
         {
           "src": "./scans/little-finger-probate-records/page-2.png",
-          "caption": "Grace Black Eagle probate · Sheet 2 · Grandparents",
-          "lookFor": "The form lists Hungry or Bear Turtle and Straw Woman as the maternal grandparents and records both paternal grandparents as unknown."
+          "caption": "Grace Black Eagle probate · Sheet 2 · Grandparents (redacted copy)",
+          "lookFor": "Yellow Horse’s father and mother are recorded as unknown. The parents sheet (page 19) names Yellow Horse and Mary Horse Woman as Grace’s parents. John Little Finger’s heirship order names the same parents, identifying Grace as his full sister. This entry leaves the link to Chief Big Foot in Leonard’s 1993 chart unverified. The sheet names Hungry or Bear Turtle and Straw Woman as Grace’s maternal grandparents."
         }
       ]
     },
@@ -3462,14 +3483,24 @@
     },
     {
       "id": "crazy-horse-band-signatures",
-      "title": "Survivors of the Crazy Horse Band signature page",
-      "citation": "Document excerpt. Full source citation pending.",
+      "title": "Survivors of the Crazy Horse Band letter supporting Jasper Spotted Elk",
+      "citation": "Descendants of the Survivors of the Crazy Horse Band, letter to Steve and other interested parties, February 14, 1995.",
       "credit": "Scan supplied by the Spotted Elk Tiwahe.",
       "pages": [
         {
           "src": "./scans/crazy-horse-band-signatures/page-1.png",
-          "caption": "Survivors of the Crazy Horse Band signature page",
-          "lookFor": "This closing page lists the officers and other signers of the Survivors of the Crazy Horse Band."
+          "caption": "February 14, 1995 letter · page 1 of 3",
+          "lookFor": "The elders identify Jasper Spotted Elk and his two sons as the only living male direct lineal descendants of Chief Spotted Elk at the time of the letter. They urge that Jasper and his sons be given first consideration for the return of the pipe and other items."
+        },
+        {
+          "src": "./scans/crazy-horse-band-signatures/page-2.png",
+          "caption": "Sacred pipe and proposed petition · page 2 of 3",
+          "lookFor": "The writers say they are prepared to petition the Secretary of the Interior on Jasper Spotted Elk’s behalf. They call for the return of the items and say they would seek grant funds to help transport and care for them. The supplied scan has no visible page number. Its placement follows the text of the letter."
+        },
+        {
+          "src": "./scans/crazy-horse-band-signatures/page-3.png",
+          "caption": "Officers and signers · page 3 of 3",
+          "lookFor": "The signature page names Zack Bear Shield, Eli J. Tail Sr., Vincent Blackfeather, Morris Eagle Elk, Isaac White Face, and Spencer Weston."
         }
       ]
     },
@@ -3620,7 +3651,7 @@
         {
           "src": "./scans/little-finger-1993-disputed-chart/lineage-excerpt.png",
           "caption": "Disputed descent claim · redacted excerpt",
-          "lookFor": "The chart places Chief Big Foot as the father of Yellow Horse in Leonard Little Finger’s family line. John Little Finger’s 1953 heirship order identifies Yellow Horse and Mary Horse Woman as John’s parents. The disputed link is who Yellow Horse’s father was. The August 4, 1922 Iron Heart estate letter identifies Yellow Horse and Iron Heart as full brothers. The Spotted Elk Tiwahe identifies their father as Broken Horn Bull. The court filing and order needed to establish whether this particular chart was submitted or relied on in an estate decision have not been verified."
+          "lookFor": "The chart places Chief Big Foot as the father of Yellow Horse in Leonard Little Finger’s family line. John Little Finger’s 1953 heirship order identifies Yellow Horse and Mary Horse Woman as John’s parents. Grace Black Eagle was John’s full sister. Her probate lists Yellow Horse’s father as unknown. The two probate records establish the siblings’ shared parents and leave the 1993 chart’s claimed link to Chief Big Foot unsupported. The August 4, 1922 Iron Heart estate letter identifies Yellow Horse and Iron Heart as full brothers. The Spotted Elk Tiwahe identifies their father as Broken Horn Bull. The court filing and order needed to establish whether this particular chart was submitted or relied on in an estate decision have not been verified."
         }
       ]
     },
@@ -4024,6 +4055,120 @@
 
   /* Kinship charts */
   const charts = [];
+  const familyGuides = {
+  "little-finger": [
+    "Grace Black Eagle and John Little Finger were full siblings. Their probate records name the same parents, Yellow Horse and Mary Horse Woman. Grace’s probate records Yellow Horse’s father as unknown, leaving the link to Chief Big Foot in Leonard’s 1993 chart unsupported by these probate records.",
+    [
+      [
+        "iron-heart-estate-1922",
+        "1922 agency letters"
+      ],
+      [
+        "john-little-finger-estate",
+        "John’s probate"
+      ],
+      [
+        "wallace-finger-estate",
+        "Wallace’s probate"
+      ],
+      [
+        "grace-black-eagle-probate",
+        "Grace’s probate · Yellow Horse’s parents",
+        2
+      ],
+      [
+        "straw-woman-horse-woman-census",
+        "Straw Woman and Horse Woman censuses"
+      ],
+      [
+        "little-finger-1993-disputed-chart",
+        "Disputed 1993 chart"
+      ]
+    ]
+  ],
+  "he-crow": [
+    "Follow He Crow and Louisa Afraid of Bull’s family through Jackson and Moses. The charts show where John Weasel Bear entered the family as Jackson’s stepfather.",
+    [
+      [
+        "louisa-weasel-bear",
+        "Louisa’s testimony"
+      ],
+      [
+        "jackson-he-crow-estate",
+        "Jackson’s probate"
+      ],
+      [
+        "moses-he-crow-estate",
+        "Moses’s probate"
+      ],
+      ["high-hawk-correspondence", "Stewart letter on He Crow (1921)", 5]
+    ]
+  ],
+  "james-pipe-on-head": [
+    "Follow the Pipe on Head family and compare the survivor accounts with the estate records.",
+    [
+      [
+        "james-pipe-on-head-lone-man-estate",
+        "Lone Man estate records"
+      ],
+      [
+        "mcgregor-james-pipe-on-head",
+        "James’s account in McGregor"
+      ],
+      [
+        "lucinda-high-hawk",
+        "Lucinda’s testimony"
+      ],
+      ["high-hawk-correspondence", "Stewart letter on Lucinda’s names (1921)", 5]
+    ]
+  ],
+  "high-hawk": [
+    "Compare the records for William High Hawk’s family. Witnesses gave different accounts of his parentage.",
+    [
+      [
+        "high-hawk-will-and-gorman",
+        "William’s will"
+      ],
+      ["high-hawk-will-and-gorman", "Gorman letter (1919)", 2],
+      ["high-hawk-correspondence", "Stewart letter (1921)", 5],
+      [
+        "high-hawk-correspondence",
+        "Agency correspondence"
+      ],
+      [
+        "stanley-red-feather",
+        "Red Feather’s testimony"
+      ]
+    ]
+  ],
+  "medicine-woman": [
+    "Follow Medicine Woman Mousseau’s family through her testimony and the charts for her marriages to Young Wolf Ears and Alexander Mousseau.",
+    [
+      [
+        "medicine-woman-mousseau",
+        "Medicine Woman’s testimony"
+      ],
+      [
+        "high-hawk-correspondence",
+        "Heirship correspondence"
+      ]
+    ]
+  ],
+  "blue-legs": [
+    "See the Blue Legs siblings and follow George and Thomas’s families through their probate orders.",
+    [
+      [
+        "george-blue-legs-estate",
+        "George’s probate"
+      ],
+      [
+        "thomas-blue-legs-estate",
+        "Thomas’s probate"
+      ],
+      ["high-hawk-will-and-gorman", "Gorman letter on Saves Life (1919)", 2]
+    ]
+  ]
+};
   function chartHTML(chart, idx, small) {
     const focus = chart.focus;
     const gens = chart.generations.map(g => `<div class="gen">${g.map(id => {
@@ -4045,14 +4190,17 @@
         <span class="go">${txt(l.source || 'Source pending')}${linked ? ' · Open record →' : ''}</span>
       </button></li>`;
     }).join('');
-    return `<div class="chart${small ? ' small' : ''}" data-chart="${idx}"${chart.anchor ? ` id="${esc(chart.anchor)}"` : ""}>
+    const anchor = chart.anchor || (chart.familyGroup ? `family-chart-${idx}` : '');
+    const notes = `${chart.note ? `<p class="chart-note">${txt(chart.note)}</p>` : ''}
+      ${chart.source ? `<p class="chart-note"><strong>Source</strong><br>${txt(chart.source)}</p>` : ''}`;
+    return `<div class="chart${small ? ' small' : ''}" data-chart="${idx}"${anchor ? ` id="${esc(anchor)}"` : ""}>
       <h3>${txt(chart.title)}</h3>
-      ${chart.note ? `<p class="chart-note">${txt(chart.note)}</p>` : ''}
-      ${chart.documentLink ? `<button type="button" class="btn btn-ghost btn-sm" data-record="${esc(chart.documentLink.record)}" data-page="1">${esc(chart.documentLink.label)}</button>` : ''}
+      ${chart.familyGroup ? '' : notes}
+      ${!chart.familyGroup && chart.documentLink ? `<button type="button" class="btn btn-ghost btn-sm" data-record="${esc(chart.documentLink.record)}" data-page="1">${esc(chart.documentLink.label)}</button>` : ''}
       ${chart.additionalDates?.length ? `<details class="chart-facts"><summary>More dates from the family tree</summary><ul>${chart.additionalDates.map(([name, years]) => `<li><strong>${esc(name)}</strong> · ${esc(years)}</li>`).join('')}</ul></details>` : ""}
-      ${chart.source ? `<p class="chart-note"><strong>Source</strong><br>${txt(chart.source)}</p>` : ''}
       ${chart.generations.some(g => g.length > 1) ? '<p class="scroll-hint">Swipe sideways to see the whole chart.</p>' : ''}
       <div class="tree-scroll"><div class="tree"><svg aria-hidden="true"></svg>${gens}<div class="badges"></div></div></div>
+      ${chart.familyGroup && notes.trim() ? `<details class="chart-facts"><summary>Family notes and sources</summary>${notes}</details>` : ''}
       ${rels ? `<details class="chart-facts"><summary>Facts and sources (${chart.links.length})</summary><ol class="rels" aria-label="Numbered facts">${rels}</ol></details>` : ""}
     </div>`;
   }
@@ -4104,10 +4252,16 @@
     $('#spotted-elk-charts').innerHTML = spottedElk.join('');
     $('#related-charts').innerHTML = Object.keys(DATA.familyGroups).filter(key => groups.has(key)).map(item => {
       const profile = (DATA.profiles || []).find(p => p.id === item);
+      const [summary, records] = familyGuides[item] || ['', []];
+      const shortcuts = records.filter(([id]) => recordById(id)).map(([id, label, page = 1]) =>
+        `<button type="button" class="btn btn-ghost btn-sm" data-record="${esc(id)}" data-page="${page}">${esc(label)}</button>`).join('');
       return `<section class="family-group" id="family-${esc(item)}" aria-labelledby="family-heading-${esc(item)}">
         <h3 id="family-heading-${esc(item)}">${esc(DATA.familyGroups[item])}</h3>
-        ${profile ? profileHTML(profile) : ''}
+        ${summary ? `<p>${esc(summary)}</p>` : ''}
+        ${shortcuts ? `<div class="family-jump">${shortcuts}</div>` : ''}
         <div class="related">${groups.get(item).join('')}</div>
+        ${profile ? `<details class="chart-facts"><summary>Read the family profile</summary>${profileHTML(profile)}</details>` : ''}
+        <a href="#browse-families">Back to family list</a>
       </section>`;
     }).join('') + standalone.join('');
     drawAll();
@@ -4179,7 +4333,23 @@
   const state = { rid: null, page: 1, z: 0 };
 
   function renderReaderSelect() {
-    $('#rec-select').innerHTML = DATA.records.map(r => `<option value="${esc(r.id)}">${esc(r.title)}</option>`).join('');
+    const query = $('#record-search').value.trim().toLowerCase();
+    const terms = query.split(/\s+/).filter(Boolean);
+    const matches = DATA.records.filter(record => {
+      const aliases = record.id === 'straw-woman-horse-woman-census'
+        ? 'Straw Woman Runs After Runs After Her Chases Chases Men Mary Horse Woman' : '';
+      const text = [record.title, record.citation, aliases,
+        ...record.pages.flatMap(page => [page.caption, page.lookFor])].join(' ').toLowerCase();
+      return terms.every(term => text.includes(term));
+    });
+    const select = $('#rec-select');
+    select.innerHTML = (query ? '<option value="">Choose a matching record</option>' : '') +
+      matches.map(r => `<option value="${esc(r.id)}">${esc(r.title)}</option>`).join('');
+    select.disabled = matches.length === 0;
+    select.value = matches.some(r => r.id === state.rid) ? state.rid : query ? '' : matches[0]?.id || '';
+    $('#record-search-status').textContent = query
+      ? (matches.length ? `${matches.length} matching ${matches.length === 1 ? 'record' : 'records'}` : 'No matching records. Try another name or keyword.')
+      : '';
   }
 
   function baseUrl() { return location.href.split('#')[0]; }
@@ -4253,7 +4423,17 @@
 
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-record]');
-    if (t && !t.disabled) { e.preventDefault(); openRecord(t.dataset.record, +t.dataset.page); return; }
+    if (t && !t.disabled) {
+      e.preventDefault();
+      const origin = t.closest('.chart[id], .family-group');
+      const back = $('#record-return');
+      back.hidden = !origin;
+      if (origin) back.href = '#' + origin.id;
+      $('#record-search').value = '';
+      renderReaderSelect();
+      openRecord(t.dataset.record, +t.dataset.page);
+      return;
+    }
     const g = e.target.closest('[data-goto]');
     if (g) { const p = +g.dataset.goto; show(state.rid, p, Math.sign(p - state.page)); }
   });
@@ -4262,12 +4442,24 @@
   $('#zin').onclick = () => { state.z = Math.min(ZOOMS.length - 1, state.z + 1); applyZoom(); };
   $('#zout').onclick = () => { state.z = Math.max(0, state.z - 1); applyZoom(); };
   $('#zreset').onclick = () => { state.z = 0; applyZoom(); };
-  $('#rec-select').onchange = e => show(e.target.value, 1, 1);
+  $('#record-search').oninput = renderReaderSelect;
+  $('#rec-select').onchange = e => { if (e.target.value) show(e.target.value, 1, 1); };
+  $('#record-return').onclick = () => { $('#record-return').hidden = true; };
   $('#book').addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); if (!$('#next').disabled) $('#next').click(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); if (!$('#prev').disabled) $('#prev').click(); }
   });
-  window.addEventListener('hashchange', () => { if (fromHash()) $('#reader').scrollIntoView(); });
+  function revealProfile() {
+    if (!location.hash.startsWith('#profile-')) return;
+    const profile = document.getElementById(location.hash.slice(1));
+    const details = profile?.closest('details');
+    if (details) details.open = true;
+    profile?.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', () => {
+    if (fromHash()) $('#reader').scrollIntoView();
+    else revealProfile();
+  });
   $('#copy').onclick = async () => {
     const input = $('#share-url');
     try { await navigator.clipboard.writeText(input.value); $('#copy-status').textContent = 'Link copied.'; }
@@ -4313,6 +4505,7 @@
     if (!fromHash()) show(state.rid && recordById(state.rid) ? state.rid : firstWithScan?.id, state.page, 0, false);
   }
   renderAll();
+  revealProfile();
 })();
 </script>
 </body>
