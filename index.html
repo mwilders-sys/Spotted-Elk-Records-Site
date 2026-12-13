@@ -462,7 +462,7 @@
           <p id="record-search-status" role="status"></p>
         </div>
         <div>
-          <label for="rec-select">Record</label>
+          <label for="rec-select">Records by claimant family</label>
           <select id="rec-select"></select>
         </div>
       </div>
@@ -874,7 +874,8 @@
       "name": "John Lone Man"
     },
     "pipe-on-head-stepfather": {
-      "name": "Pipe on Head"
+      "name": "Pipe on Head",
+      "detail": "James’s stepfather · identified himself as a son of Lone Bull in 1914"
     },
     "james-pipe-on-head": {
       "name": "James Pipe on Head",
@@ -1092,6 +1093,9 @@
     "brave-black-eagle-household": {
       "name": "Brave",
       "detail": "Listed as brother, age 24, in 1894"
+    },
+    "lone-bull-pipe-on-head": {
+      "name": "Lone Bull"
     }
   },
   "mainChart": {
@@ -2565,12 +2569,13 @@
     {
       "title": "James Pipe on Head’s family",
       "focus": "james-pipe-on-head",
-      "note": "John Lone Man and Lucinda Pipe on Head (Waits for Her) were James’s parents. Lucinda married Pipe on Head, James’s stepfather, when James was two years old. The 1893 Pine Ridge Agency census places a boy recorded as Big Foot in the Pipe on Head household. Later records connect that name to James. The family profile names Mary Pipe on Head as James’s wife and lists eight children.",
-      "source": "1893 Pine Ridge Agency census, Pipe on Head household. Lucinda Pipe on Head probate record. Lone Man estate correspondence, 1923–1925, including the June 8, 1925 letter concerning Standing Rock allottee no. 140. James Pipe on Head’s family profile for the list of children.",
+      "note": "John Lone Man and Lucinda Pipe on Head (Waits for Her) were James’s parents. Lucinda married Pipe on Head, James’s stepfather, when James was two years old. The 1893 Pine Ridge Agency census places a boy recorded as Big Foot in the Pipe on Head household. Later records connect that name to James. The family profile names Mary Pipe on Head as James’s wife and lists eight children. In his November 23, 1914 deposition in the White Horse estate, the elder Pipe on Head named himself among Lone Bull’s children.",
+      "source": "1893 Pine Ridge Agency census, Pipe on Head household. Lucinda Pipe on Head probate record. Lone Man estate correspondence, 1923–1925, including the June 8, 1925 letter concerning Standing Rock allottee no. 140. James Pipe on Head’s family profile for the list of children. Estate of White Horse, sworn deposition of the elder Pipe on Head, November 23, 1914, especially page 2.",
       "generations": [
         [
           "turtle-bear",
-          "coyote-woman"
+          "coyote-woman",
+          "lone-bull-pipe-on-head"
         ],
         [
           "john-lone-man",
@@ -2704,6 +2709,14 @@
           "source": "Louisa Weasel Bear testimony, p. 1",
           "record": "louisa-weasel-bear",
           "page": 1
+        },
+        {
+          "to": "lone-bull-pipe-on-head",
+          "label": "identified himself under oath as a son of",
+          "record": "elder-pipe-on-head-1914",
+          "page": 2,
+          "source": "White Horse estate deposition, November 23, 1914, page 2",
+          "from": "pipe-on-head-stepfather"
         }
       ],
       "anchor": "james-pipe-on-head-family",
@@ -3925,6 +3938,29 @@
           "credit": "Census extract supplied by the Spotted Elk Tiwahe."
         }
       ]
+    },
+    {
+      "id": "elder-pipe-on-head-1914",
+      "title": "Elder Pipe on Head’s sworn testimony (1914)",
+      "citation": "Estate of White Horse (Wings), Rosebud Sioux allottee No. 943. Deposition of Pipe on Head, November 23, 1914, pp. 1–3.",
+      "credit": "Scans from the Spotted Elk Tiwahe research presentation.",
+      "pages": [
+        {
+          "src": "./scans/elder-pipe-on-head-1914/page-1.jpg",
+          "caption": "Pipe on Head’s age and oldest sister · page 1",
+          "lookFor": "Pipe on Head gives his age as 76 and identifies White Horse, also called Wings, as his oldest sister."
+        },
+        {
+          "src": "./scans/elder-pipe-on-head-1914/page-2.jpg",
+          "caption": "Lone Bull’s children · page 2",
+          "lookFor": "Asked who Lone Bull’s children were, he names White Horse, himself, Her Horse, and Arrow Wound. This is the elder Pipe on Head identifying his own father under oath."
+        },
+        {
+          "src": "./scans/elder-pipe-on-head-1914/page-3.jpg",
+          "caption": "White Crow’s family and the signed deposition · page 3",
+          "lookFor": "The older Pipe on Head distinguishes White Crow’s family from Lone Bull’s children. The page bears his mark, witness signatures, and the notary’s certification dated November 23, 1914."
+        }
+      ]
     }
   ],
   "profiles": [
@@ -4101,12 +4137,20 @@
         "moses-he-crow-estate",
         "Moses’s probate"
       ],
-      ["high-hawk-correspondence", "Stewart letter on He Crow (1921)", 5]
+      [
+        "high-hawk-correspondence",
+        "Stewart letter on He Crow (1921)",
+        5
+      ]
     ]
   ],
   "james-pipe-on-head": [
-    "Follow the Pipe on Head family and compare the survivor accounts with the estate records.",
+    "James’s stepfather, the elder Pipe on Head, identified himself as a son of Lone Bull in sworn testimony. The chart also shows James’s parents, Lone Man and Lucinda.",
     [
+      [
+        "elder-pipe-on-head-1914",
+        "Elder Pipe on Head’s 1914 testimony"
+      ],
       [
         "james-pipe-on-head-lone-man-estate",
         "Lone Man estate records"
@@ -4119,7 +4163,11 @@
         "lucinda-high-hawk",
         "Lucinda’s testimony"
       ],
-      ["high-hawk-correspondence", "Stewart letter on Lucinda’s names (1921)", 5]
+      [
+        "high-hawk-correspondence",
+        "Stewart letter on Lucinda’s names (1921)",
+        5
+      ]
     ]
   ],
   "high-hawk": [
@@ -4129,8 +4177,16 @@
         "high-hawk-will-and-gorman",
         "William’s will"
       ],
-      ["high-hawk-will-and-gorman", "Gorman letter (1919)", 2],
-      ["high-hawk-correspondence", "Stewart letter (1921)", 5],
+      [
+        "high-hawk-will-and-gorman",
+        "Gorman letter (1919)",
+        2
+      ],
+      [
+        "high-hawk-correspondence",
+        "Stewart letter (1921)",
+        5
+      ],
       [
         "high-hawk-correspondence",
         "Agency correspondence"
@@ -4165,7 +4221,11 @@
         "thomas-blue-legs-estate",
         "Thomas’s probate"
       ],
-      ["high-hawk-will-and-gorman", "Gorman letter on Saves Life (1919)", 2]
+      [
+        "high-hawk-will-and-gorman",
+        "Gorman letter on Saves Life (1919)",
+        2
+      ]
     ]
   ]
 };
@@ -4332,6 +4392,85 @@
   const ZOOMS = [1, 1.5, 2, 3];
   const state = { rid: null, page: 1, z: 0 };
 
+  const recordGroups = [
+  [
+    "Spotted Elk family",
+    [
+      "jasper-spotted-elk-correspondence",
+      "crazy-horse-band-signatures",
+      "spotted-elk-name-illustrations",
+      "dick-spotted-elk-travel-passes",
+      "travel-register-exhibit-bk",
+      "walks-first-1904-letter",
+      "crazy-horse-family-tree"
+    ]
+  ],
+  [
+    "Leonard Little Finger · Little Finger family",
+    [
+      "little-finger-1993-disputed-chart",
+      "iron-heart-estate-1922",
+      "little-finger-probate-records",
+      "john-little-finger-estate",
+      "wallace-finger-estate",
+      "grace-black-eagle-probate",
+      "straw-woman-horse-woman-census",
+      "black-eagle-household-census",
+      "black-eagle-household-census-1894",
+      "black-eagle-household-census-1904",
+      "black-eagle-household-census-1901",
+      "black-eagle-household-census-1895",
+      "black-eagle-household-census-1898",
+      "black-eagle-household-census-1899",
+      "black-eagle-household-census-1903",
+      "black-eagle-household-census-241-248"
+    ]
+  ],
+  [
+    "Richard and Cedric Broken Nose, Bear Robe · Pipe on Head family",
+    [
+      "elder-pipe-on-head-1914",
+      "james-pipe-on-head-lone-man-estate",
+      "mcgregor-james-pipe-on-head",
+      "mcgregor-kills-plenty",
+      "lucinda-high-hawk",
+      "lucinda-recalled"
+    ]
+  ],
+  [
+    "Francis and Mike He Crow, Frank Starr Comes Out · He Crow family",
+    [
+      "louisa-weasel-bear",
+      "jackson-he-crow-estate",
+      "moses-he-crow-estate"
+    ]
+  ],
+  [
+    "Blue Legs family",
+    [
+      "george-blue-legs-estate",
+      "thomas-blue-legs-estate"
+    ]
+  ],
+  [
+    "High Hawk and Mousseau families",
+    [
+      "high-hawk-will-and-gorman",
+      "high-hawk-correspondence",
+      "stanley-red-feather",
+      "medicine-woman-mousseau"
+    ]
+  ],
+  [
+    "Oglala Big Foot and related records",
+    [
+      "photographs",
+      "plenty-bear-register-excerpt",
+      "plenty-bear-family"
+    ]
+  ]
+];
+
   function renderReaderSelect() {
     const query = $('#record-search').value.trim().toLowerCase();
     const terms = query.split(/\s+/).filter(Boolean);
@@ -4343,8 +4482,19 @@
       return terms.every(term => text.includes(term));
     });
     const select = $('#rec-select');
+    const available = new Map(matches.map(record => [record.id, record]));
+    const optionsFor = ids => ids.filter(id => available.has(id)).map(id => {
+      const record = available.get(id);
+      available.delete(id);
+      return `<option value="${esc(id)}">${esc(record.title)}</option>`;
+    }).join('');
+    const grouped = recordGroups.map(([label, ids]) => {
+      const options = optionsFor(ids);
+      return options ? `<optgroup label="${esc(label)}">${options}</optgroup>` : '';
+    }).join('');
+    const other = optionsFor([...available.keys()]);
     select.innerHTML = (query ? '<option value="">Choose a matching record</option>' : '') +
-      matches.map(r => `<option value="${esc(r.id)}">${esc(r.title)}</option>`).join('');
+      grouped + (other ? `<optgroup label="Other records">${other}</optgroup>` : '');
     select.disabled = matches.length === 0;
     select.value = matches.some(r => r.id === state.rid) ? state.rid : query ? '' : matches[0]?.id || '';
     $('#record-search-status').textContent = query
