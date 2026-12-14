@@ -163,6 +163,10 @@
   /* Reader */
   .reader{display:grid;gap:1.25rem}
   @media(min-width:900px){.reader{grid-template-columns:1.7fr 1fr;align-items:start}}
+  .reader-families{margin:0 0 1rem}
+  .reader-families details{border-bottom:1px solid var(--line);padding:.45rem 0}
+  .reader-families summary{cursor:pointer;color:var(--gold)}
+  .reader-families ul{margin:.35rem 0 .65rem;padding-inline-start:1.5rem}
   .reader-bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
   #record-return:not([hidden]){display:inline-flex;margin-bottom:.75rem}
   #record-return[hidden]{display:none}
@@ -466,6 +470,7 @@
           <select id="rec-select"></select>
         </div>
       </div>
+      <nav id="reader-families" class="reader-families" aria-label="Browse records by family"></nav>
       <div class="reader">
         <div class="book" id="book" tabindex="0" aria-roledescription="document reader" aria-label="Record pages">
           <div class="viewport" id="viewport"><div class="sheet" id="sheet"></div></div>
@@ -744,7 +749,8 @@
     "mary-horse-woman": {
       "name": "Mary Horse Woman",
       "censusRecord": "straw-woman-horse-woman-census",
-      "detail": "Born July 1851 · died March 27, 1940"
+      "detail": "Born July 1851 · died March 27, 1940",
+      "alt": "Horse Woman · Her Looking Horse · Looking · Mrs. Black Eagle"
     },
     "black-eagle": {
       "name": "Black Eagle No. 1",
@@ -752,11 +758,12 @@
     },
     "john-little-finger": {
       "name": "John Little Finger",
+      "alt": "Also known as Yellow Horse (family identification)",
       "detail": "Died 1952 · age 79 in the heirship order"
     },
     "grace-black-eagle": {
       "name": "Grace Black Eagle",
-      "alt": "Also known as Brings the Goods",
+      "alt": "Brings the Goods · recorded as Grace Brings The Good in 1922",
       "detail": "Born July 1879"
     },
     "justin-black-eagle": {
@@ -768,7 +775,8 @@
       "detail": "Also known as Bear Sheds His Hair or Shedding Bear (the elder)"
     },
     "lucinda-pipe-on-head": {
-      "name": "Lucinda Pipe on Head"
+      "name": "Lucinda Pipe on Head",
+      "alt": "Waits For Her (Ayuhetepewin) · reportedly Mrs. Butt of Horn"
     },
     "he-crow": {
       "name": "He Crow",
@@ -776,6 +784,7 @@
     },
     "medicine-woman-mousseau": {
       "name": "Medicine Woman Mousseau",
+      "alt": "Mrs. Alex Mousseau in probate testimony · Don’t Miss It in the 1993 family chart",
       "detail": "Born about 1857, according to the family profile"
     },
     "william-high-hawk": {
@@ -784,13 +793,13 @@
     },
     "shedding-bear-younger": {
       "name": "Shedding Bear",
-      "alt": "the younger",
+      "alt": "Shadow in Medicine Woman’s testimony · the younger",
       "detail": "Killed at Wounded Knee, 1890, with his brother"
     },
     "straw-woman": {
       "name": "Straw Woman",
       "censusRecord": "straw-woman-horse-woman-census",
-      "alt": "Also known as Runs After, Chases, and Chases Men",
+      "alt": "Runs After, Chases, and Chases Men · recorded as Runs After Him or Chases Her in heirship records",
       "detail": "Born April 1828 · died October 3, 1917"
     },
     "frog": {
@@ -864,7 +873,8 @@
     },
     "afraid-of-bull": {
       "name": "Louisa Afraid of Bull",
-      "detail": "Brulé · survived Wounded Knee"
+      "detail": "Brulé · survived Wounded Knee",
+      "alt": "Louisa Weasel Bear · listed as Red Finger Nails in the April 25, 1921 notice"
     },
     "jackson-he-crow": {
       "name": "Jackson He Crow",
@@ -879,7 +889,7 @@
     },
     "james-pipe-on-head": {
       "name": "James Pipe on Head",
-      "alt": "Also known as Stanka (Sitanka / Big Foot)"
+      "alt": "Also known as Sitanka (Stanka / Big Foot)"
     },
     "mary-pipe-on-head": {
       "name": "Mary Pipe on Head"
@@ -3139,7 +3149,19 @@
     {
       "id": "medicine-woman-mousseau",
       "title": "Medicine Woman Mousseau’s testimony",
-      "citation": "William High Hawk probate records. Testimony of Medicine Woman, also identified as Mrs. Alex Mousseau.",
+      "aliases": [
+        "Don’t Miss It",
+        "Don't Miss It",
+        "Mrs. Alex Mousseau",
+        "Her Looking Horse",
+        "Mrs. Black Eagle",
+        "Shadow",
+        "Runs After",
+        "Chases Her",
+        "Hungry",
+        "Shedding Bear"
+      ],
+      "citation": "William High Hawk probate records. Testimony of Medicine Woman, also identified as Mrs. Alex Mousseau. The 1993 family chart lists her as Don’t Miss It.",
       "credit": "Originally retrieved from the National Archives and Records Administration (NARA) at Kansas City. Scan from the Spotted Elk Tiospaye research files.",
       "pages": [
         {
@@ -3150,7 +3172,7 @@
         {
           "src": "./scans/medicine-woman-mousseau/page-2.jpg",
           "caption": "Page 2",
-          "lookFor": "Medicine Woman names her father as Shedding Bear or Hungry and her mother as Runs After or Chases Her."
+          "lookFor": "Medicine Woman names her father as Shedding Bear or Hungry and her mother as Runs After or Chases Her. She calls her brother Shedding Bear or Shadow and her sister Her Looking Horse or Mrs. Black Eagle."
         },
         {
           "src": "./scans/medicine-woman-mousseau/page-3.jpg",
@@ -3195,6 +3217,10 @@
           "caption": "Page 6",
           "lookFor": "Read the witness’s statement on this page."
         }
+      ],
+      "aliases": [
+        "Waits For Her",
+        "Ayuhetepewin"
       ]
     },
     {
@@ -3218,12 +3244,16 @@
           "caption": "Page 3",
           "lookFor": "Read the witness’s statement on this page."
         }
+      ],
+      "aliases": [
+        "Waits For Her",
+        "Ayuhetepewin"
       ]
     },
     {
       "id": "louisa-weasel-bear",
       "title": "Louisa Weasel Bear’s testimony",
-      "citation": "Probate records. Testimony of Louisa Weasel Bear.",
+      "citation": "Probate records. Testimony of Louisa Weasel Bear. The April 25, 1921 High Hawk estate letter lists her as Red Finger Nails.",
       "credit": "Originally retrieved from the National Archives and Records Administration (NARA) at Kansas City. Scan from the Spotted Elk Tiospaye research files.",
       "pages": [
         {
@@ -3246,6 +3276,13 @@
           "caption": "Page 4",
           "lookFor": "Read the witness’s statement on this page."
         }
+      ],
+      "aliases": [
+        "Louisa Afraid of Bull",
+        "Red Finger Nails",
+        "Runs After Him",
+        "Her Looking Horse",
+        "Mrs. Alex Mousseau"
       ]
     },
     {
@@ -3320,10 +3357,21 @@
           "caption": "Edward S. Stewart to M. E. Gorman, April 29, 1921",
           "lookFor": "Stewart reports that Ayuhetepewin, Waits For Her, and Lucinda Pipe On Head were said to be the same person. He calls He Crow William High Hawk’s full brother and names two daughters of He Crow, White Man Comes in Sight and White Cow Goes Out. Stanley Red Feather and Louisa Weasel Bear testified as witnesses and claimed no interest in the estate."
         }
+      ],
+      "aliases": [
+        "Wait For Her",
+        "Waits For Her",
+        "Ayuhetepewin",
+        "Her Looking Horse",
+        "Red Finger Nails"
       ]
     },
     {
       "id": "mcgregor-james-pipe-on-head",
+      "aliases": [
+        "Sitanka",
+        "Stanka"
+      ],
       "title": "James Pipe on Head’s published survivor statement",
       "citation": "McGregor, The Wounded Knee Massacre: From the Viewpoint of the Sioux, pp. 98–99. Statement taken October 21, 1913, at Pine Ridge Agency. Henry Standing Bear, interpreter.",
       "credit": "Digital copy from the Spotted Elk Tiwahe research files.",
@@ -3355,6 +3403,10 @@
     },
     {
       "id": "james-pipe-on-head-lone-man-estate",
+      "aliases": [
+        "Sitanka",
+        "Stanka"
+      ],
       "title": "James Pipe on Head and the Lone Man estate",
       "citation": "U.S. Indian Field Service correspondence concerning the estate of John Lone Man.",
       "credit": "Originally retrieved from the National Archives and Records Administration (NARA) at Kansas City. Scans from the Spotted Elk Tiwahe research files.",
@@ -3385,13 +3437,19 @@
         {
           "src": "./scans/high-hawk-will-and-gorman/page-1.jpg",
           "caption": "Copy of William High Hawk’s will",
-          "lookFor": "William refers to Lucinda Pipe on Head, also known as Waits for Him, as his sister. The will uses “Waits For Her.”"
+          "lookFor": "William names Waits For Her as his sister. Stewart’s April 29, 1921 letter reports that Waits For Her, Ayuhetepewin, and Lucinda Pipe on Head were said to be the same person."
         },
         {
           "src": "./scans/high-hawk-will-and-gorman/page-2.jpg",
           "caption": "M. E. Gorman to Edward S. Stewart, January 25, 1919",
           "lookFor": "Gorman identifies Saves Life, as the mother of George and Thomas Blue Legs and Nancy Little White Man. He reports that No Ears was their father and was said to be William High Hawk’s brother. He also reports that Waits For Her was known as Mrs. Butt of Horn and asks for witnesses and certified copies of the Saves Life findings."
         }
+      ],
+      "aliases": [
+        "Waits For Her",
+        "Ayu hete pi win",
+        "Ayuhetepewin",
+        "Mrs. Butt of Horn"
       ]
     },
     {
@@ -3646,13 +3704,21 @@
         {
           "src": "./scans/iron-heart-estate-1922/page-1.jpg",
           "caption": "August 4, 1922 · Pine Ridge Agency letter",
-          "lookFor": "The examiner describes Yellow Horse as Iron Heart’s full brother and names Looking and their three children: Justin Black Eagle, John Little Finger, and Grace Brings The Good (Grace Black Eagle, also known as Brings the Goods). The letter reports that Iron Heart died in 1910."
+          "lookFor": "The examiner describes Yellow Horse as Iron Heart’s full brother and names Looking and their three children: Justin Black Eagle, John Little Finger, and Grace Brings The Good (Grace Black Eagle, also known as Brings the Goods). The letter reports that Iron Heart died in 1910. Looking is the name used here for the woman identified as Horse Woman and Mrs. Black Eagle in the August 9 reply."
         },
         {
           "src": "./scans/iron-heart-estate-1922/page-2.jpg",
           "caption": "August 9, 1922 · Cheyenne Agency reply",
           "lookFor": "The reply supplies allotment details for Justin and Grace Black Eagle and refers to Horse Woman as Mrs. Black Eagle."
         }
+      ],
+      "aliases": [
+        "Mary Horse Woman",
+        "Looking",
+        "Mrs. Black Eagle",
+        "Grace Black Eagle",
+        "Grace Brings The Good",
+        "Brings the Goods"
       ]
     },
     {
@@ -3670,6 +3736,9 @@
     },
     {
       "id": "john-little-finger-estate",
+      "aliases": [
+        "Yellow Horse"
+      ],
       "title": "John Little Finger’s order determining heirs",
       "citation": "Bureau of Indian Affairs, Office of the Examiner of Inheritance, May 27, 1953.",
       "credit": "Scan supplied by the Spotted Elk Tiwahe.",
@@ -3729,13 +3798,17 @@
         {
           "src": "./scans/jackson-he-crow-estate/page-1.png",
           "caption": "Order construing and approving will · page 1 of 6",
-          "lookFor": "Names Winola as spouse, Moses and Stephen as sons, and Alvina Inez Bird In Ground as a granddaughter in the list of hypothetical intestate heirs."
+          "lookFor": "Names Winola as spouse, Moses and Stephen as sons, and Alvina Inez Bird In Ground as a granddaughter in the list of hypothetical intestate heirs. The order also gives her name as Elveina Inez Bird In Ground, née He Crow."
         },
         {
           "src": "./scans/jackson-he-crow-estate/page-2.png",
           "caption": "Order construing and approving will · page 2 of 6",
           "lookFor": "Identifies Robert as a son. The codicil redirects his gift to his five surviving children. The page continues the list of grandchildren."
         }
+      ],
+      "aliases": [
+        "Alvina Inez Bird In Ground",
+        "Elveina Inez Bird In Ground"
       ]
     },
     {
@@ -3754,7 +3827,7 @@
     {
       "id": "straw-woman-horse-woman-census",
       "title": "Black Eagle No. 1 household censuses · Straw Woman and Horse Woman",
-      "citation": "Indian census rolls and 1900 U.S. federal census, Black Eagle No. 1 household. Each page carries its own citation.",
+      "citation": "Indian census rolls and 1900 U.S. federal census, Black Eagle No. 1 household. The family’s research notes also use Horse Looks for Mary Horse Woman. Medicine Woman’s testimony calls her Her Looking Horse or Mrs. Black Eagle.",
       "credit": "Census extracts supplied by the Spotted Elk Tiwahe.",
       "pages": [
         {
@@ -3820,6 +3893,18 @@
           "citation": "Indian census extract supplied as June 30, 1903. The date is outside the crop. The ages differ from the other extract dated June 30, 1903. Verify against the full roll header.",
           "credit": "Census extract supplied by the Spotted Elk Tiwahe."
         }
+      ],
+      "aliases": [
+        "Mary Horse Woman",
+        "Runs After",
+        "Runs After Her",
+        "Chases",
+        "Chases Men",
+        "Horse Looks",
+        "Her Looking Horse",
+        "Mrs. Black Eagle",
+        "Runs After Him",
+        "Chases Her"
       ]
     },
     {
@@ -3843,6 +3928,10 @@
           "caption": "White Crow’s family and the signed deposition · page 3",
           "lookFor": "The older Pipe on Head distinguishes White Crow’s family from Lone Bull’s children. The page bears his mark, witness signatures, and the notary’s certification dated November 23, 1914."
         }
+      ],
+      "aliases": [
+        "White Horse",
+        "Wings"
       ]
     }
   ],
@@ -3855,10 +3944,14 @@
         [
           "medicine-woman-mousseau",
           "Read Medicine Woman’s testimony"
+        ],
+        [
+          "little-finger-1993-disputed-chart",
+          "1993 family chart (Don’t Miss It)"
         ]
       ],
       "paragraphs": [
-        "Medicine Woman Mousseau was born about 1857 according to the working family profile. She appears as Mrs. Alex Mousseau in the William High Hawk probate testimony. The working tree places her with Hungry (Bear Turtle) and Runs After (Chases). The exact parentage and how she was related to the others named in the estate testimony are still being checked.",
+        "Medicine Woman Mousseau was born about 1857 according to the working family profile. She appears as Mrs. Alex Mousseau in the William High Hawk probate testimony. The 1993 family chart lists her as Don’t Miss It. The working tree places her with Hungry (Bear Turtle) and Runs After (Chases). The exact parentage and how she was related to the others named in the estate testimony are still being checked.",
         "The profile names Young Wolf Ears and Alexander Mousseau as spouses and lists two unnamed spouses. It places Annie and George in the Young Wolf Ears household. Under Alexander it lists Julia, Sophia, Agnes, Annie, Susan Black Bear, Mary, Lucy, and Jennie. Annie appears under both households, so the chart shows her once and leaves her father unresolved. The 1910 census notes report eight children, two living. That count still needs to be reconciled with the profile.",
         "Sources: Medicine Woman Mousseau’s testimony in the William High Hawk probate records, the Indian Census Rolls, and the 1900, 1910, 1920, and 1930 U.S. censuses cited in the working profile."
       ]
@@ -3883,13 +3976,14 @@
       ],
       "paragraphs": [
         "William High Hawk was born about 1848 according to the working profile. Stanley Red Feather’s testimony names Turtle Bear as his father and names He Crow, Looking Cloud, and Lucinda Pipe on Head as siblings. Stanley says William’s mother was killed at Wounded Knee. Whether she is the woman in the Leggins Down allotment record dated 1907 remains unresolved.",
+        "The April 29, 1921 High Hawk estate letter reports that Lucinda Pipe on Head, Ayuhetepewin, and Waits For Her were said to be the same woman. Gorman spells the name Ayu hete pi win in his January 25, 1919 letter and reports that she was known as Mrs. Butt of Horn.",
         "The profile groups Black Elk and Long Bull with Four Tracks, Good Horse and Young White Cow with Eagle Woman, and Fannie Whirlwind, Moses Bird Necklace, Moses High Hawk, Daniel, and Annie with Nancy High Hawk. The Long Bull listed as William’s son has a separate entry from the Long Bull listed as his paternal half-brother. The two Moses entries also remain separate pending record review.",
         "Sources: William High Hawk probate records, Stanley Red Feather and Louisa Weasel Bear’s testimony, Indian Census Rolls, and the 1900 and 1910 U.S. censuses cited in the working profile."
       ]
     },
     {
       "id": "james-pipe-on-head",
-      "name": "James Pipe on Head",
+      "name": "James Pipe on Head (Sitanka)",
       "chart": "james-pipe-on-head-family",
       "records": [
         [
@@ -3912,7 +4006,7 @@
         "Alice Dog Arm (Kills Plenty), in the same book, recalled running and hiding in a ditch with her mother and two brothers. If James meant Alice when he described the infant, the accounts conflict. The 1893 Pine Ridge Agency census also lists Kills Plenty as older than the boy recorded as Big Foot in the Pipe on Head household.",
         "Lucinda Pipe on Head, in a separate statement described in the family’s research notes, said she was not at Wounded Knee. If James and Alice were both referring to Lucinda as the mother in their accounts, her account conflicts with theirs. The original page for Lucinda’s statement still needs to be cited.",
         "In his published statement, James said Big Foot was his grandfather. The census identifies the boy in the household, and the probate records identify his parents. The claimed grandparent relationship still depends on identifying which Big Foot James meant and establishing the link through one of his parents.",
-        "James was also called Stanka. According to Melanie Wilson, the Pipe on Head family says he was given that name because he was expected to succeed Chief Spotted Elk (Big Foot) as a spiritual leader. The Spotted Elk Tiwahe says this account has never been part of the family’s oral history. This is an account of spiritual succession. Any claim of direct descent requires separate evidence of kinship.",
+        "James was also called Sitanka (Stanka). According to Melanie Wilson, the Pipe on Head family says he was given that name because he was expected to succeed Chief Spotted Elk (Big Foot) as a spiritual leader. The Spotted Elk Tiwahe says this account has never been part of the family’s oral history. This is an account of spiritual succession. Any claim of direct descent requires separate evidence of kinship.",
         "The Spotted Elk family’s research notes describe James as a deacon in a Christian church and say he was referred to as a “progressive.” The Spotted Elk Tiwahe recalls different cultural and religious practices in the two families.",
         "The family profile lists Mary Pipe on Head as James’s wife and names eight children: Norman, Robert, Agnes, Susie, Arlene, Mercy, Flossie, and Virginia.",
         "Sources: 1893 Pine Ridge Agency census, Lucinda Pipe on Head probate records, Lone Man estate correspondence from 1923–1925, and McGregor’s The Wounded Knee Massacre: From the Viewpoint of the Sioux, pp. 98–99, as cited in the working notes."
@@ -4349,9 +4443,7 @@
     const query = $('#record-search').value.trim().toLowerCase();
     const terms = query.split(/\s+/).filter(Boolean);
     const matches = DATA.records.filter(record => {
-      const aliases = record.id === 'straw-woman-horse-woman-census'
-        ? 'Straw Woman Runs After Runs After Her Chases Chases Men Mary Horse Woman' : '';
-      const text = [record.title, record.citation, aliases,
+      const text = [record.title, record.citation, ...(record.aliases ?? []),
         ...record.pages.flatMap(page => [page.caption, page.lookFor])].join(' ').toLowerCase();
       return terms.every(term => text.includes(term));
     });
@@ -4367,6 +4459,19 @@
       return options ? `<optgroup label="${esc(label)}">${options}</optgroup>` : '';
     }).join('');
     const other = optionsFor([...available.keys()]);
+    const matchedById = new Map(matches.map(record => [record.id, record]));
+    const assignedIds = new Set(recordGroups.flatMap(([, ids]) => ids));
+    const families = $('#reader-families');
+    const expanded = new Set(Array.from(families.querySelectorAll('details[open]'), item => item.dataset.family));
+    families.innerHTML = [...recordGroups, ['Other records', matches.filter(record => !assignedIds.has(record.id)).map(record => record.id)]]
+      .map(([label, ids]) => {
+        const records = ids.map(id => matchedById.get(id)).filter(Boolean);
+        if (!records.length) return '';
+        const links = records.map(record =>
+          `<li><a href="${hashFor(record.id, 1)}">${esc(record.title)}</a></li>`).join('');
+        return `<details data-family="${esc(label)}"${query || expanded.has(label) ? ' open' : ''}><summary>${esc(label)}</summary><ul>${links}</ul></details>`;
+      }).join('');
+
     select.innerHTML = (query ? '<option value="">Choose a matching record</option>' : '') +
       grouped + (other ? `<optgroup label="Other records">${other}</optgroup>` : '');
     select.disabled = matches.length === 0;
