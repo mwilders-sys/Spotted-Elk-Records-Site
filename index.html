@@ -2005,7 +2005,8 @@
     },
     {
       "title": "John Little Finger's family",
-      "note": "Yellow Horse (Hunkpapa, died 1886) and Mary Horse Woman were the parents of John Little Finger, Grace Black Eagle, and Justin Black Eagle. Mary’s second husband was Black Eagle No. 1, a Minneconjou man. Their daughter was Martha Jane Spotted Horse. John’s son was Wallace Little Finger, also known as Yellow Horse. Wallace’s son was Leonard Little Finger. Mary Horse Woman’s half-siblings were He Crow, Medicine Woman Mousseau, William High Hawk, and Lucinda Pipe on Head. As he got older, John moved between households. Family research notes list Lucinda Pipe on Head, Medicine Woman Mousseau, and Straw Woman among the people he lived with. Yellow Horse and Iron Heart were full brothers. The family tree identifies Broken Horn Bull as their father and Black Corn as their mother. Grace Black Eagle’s probate identifies Straw Woman as Grace’s maternal grandmother, supporting the link to Mary Horse Woman as her mother. The 1900 U.S. federal census lists Mary Horse Woman with six children born and four living, and Straw Woman with four born and two living, according to the transcription of the wider census columns. That transcription gives Montana as the birthplace of Black Eagle, Mary, Grace, and Straw Woman and their parents. Martha Jane is the exception to the household birthplace pattern. The cropped scan shows Grace and Jane as daughters in the household and Straw Woman as the head’s mother-in-law. The 1894 Indian census lists Straw Woman as the head’s mother-in-law and includes Robert Black Eagle as son and Brave as brother. Family research identifies the daughter listed as Spotted Horse in 1894 with Martha Jane, listed as Jane in 1900. The June 30, 1904 roll records Jane Black Eagle as Martha Spotted Horse on the same line and again places Straw Woman in the Black Eagle No. 1 household as mother-in-law. The June 30, 1901 census lists Grace, 21, and Jane, 11, as daughters in Black Eagle No. 1’s household and Straw Woman, 73, as mother-in-law.",
+      "note": "Yellow Horse (Hunkpapa, died 1886) and Mary Horse Woman were the parents of John Little Finger, Grace Black Eagle, and Justin Black Eagle. Mary’s second husband was Black Eagle No. 1, a Minneconjou man. Their daughter was Martha Jane Spotted Horse. John’s son was Wallace Little Finger, also known as Yellow Horse. Wallace’s son was Leonard Little Finger. Mary Horse Woman’s half-siblings were He Crow, Medicine Woman Mousseau, William High Hawk, and Lucinda Pipe on Head. As he got older, John moved between households. Family research notes list Lucinda Pipe on Head, Medicine Woman Mousseau, and Straw Woman among the people he lived with. Yellow Horse and Iron Heart were full brothers. The family tree identifies Broken Horn Bull as their father and Black Corn as their mother. Grace Black Eagle’s probate identifies Straw Woman as Grace’s maternal grandmother, supporting the link to Mary Horse Woman as her mother. The 1900 U.S. federal census lists Mary Horse Woman with six children born and four living, and Straw Woman with four born and two living, according to the transcription of the wider census columns. That transcription gives Montana as the birthplace of Black Eagle, Mary, Grace, and Straw Woman and their parents. Martha Jane is the exception to the household birthplace pattern. The cropped scan shows Grace and Jane as daughters in the household and Straw Woman as the head’s mother-in-law. The 1894 Indian census lists Straw Woman as the head’s mother-in-law and includes Robert Black Eagle as son and Brave as brother. Family research identifies the daughter listed as Spotted Horse in 1894 with Martha Jane, listed as Jane in 1900. The June 30, 1904 roll records Jane Black Eagle as Martha Spotted Horse on the same line and again places Straw Woman in the Black Eagle No. 1 household as mother-in-law. The June 30, 1901 census lists Grace, 21, and Jane, 11, as daughters in Black Eagle No. 1’s household and Straw Woman, 73, as mother-in-law. Lucinda Pipe on Head testified on May 3, 1921 that Her Looking Horse’s father was Crow, according to the June 7, 1921 Cheyenne Agency notice in the William High Hawk estate file. The notice calls Her Looking Horse Mrs. Black Eagle of Cherry Creek. The August 9, 1922 Iron Heart estate reply also calls Horse Woman Mrs. Black Eagle, linking the names across the two files.",
+      "documentLink": {"record": "high-hawk-correspondence", "page": 3, "label": "Read the June 7, 1921 Cheyenne Agency notice"},
       "focus": "john-little-finger",
       "generations": [
         [
@@ -4725,7 +4726,8 @@
     }).join('');
     const anchor = chart.anchor || (chart.familyGroup ? `family-chart-${idx}` : '');
     const notes = `${chart.note ? `<p class="chart-note">${txt(chart.note)}</p>` : ''}
-      ${chart.source ? `<p class="chart-note"><strong>Source</strong><br>${txt(chart.source)}</p>` : ''}`;
+      ${chart.source ? `<p class="chart-note"><strong>Source</strong><br>${txt(chart.source)}</p>` : ''}
+      ${chart.familyGroup && chart.documentLink ? `<button type="button" class="btn btn-ghost btn-sm" data-record="${esc(chart.documentLink.record)}" data-page="${chart.documentLink.page || 1}">${esc(chart.documentLink.label)}</button>` : ''}`;
     return `<div class="chart${small ? ' small' : ''}" data-chart="${idx}"${anchor ? ` id="${esc(anchor)}"` : ""}>
       <h3>${txt(chart.title)}</h3>
       ${chart.familyGroup ? '' : notes}
@@ -4953,7 +4955,7 @@
       line: "John Lone Man + Lucinda Pipe on Head → James Pipe on Head → Flossie Pipe on Head (Bear Robe) → later generations",
       gap: "The asserted connection from James's parents to Chief Spotted Elk has not been established.",
       chart: "james-pipe-on-head",
-      records: [["james-pipe-on-head-lone-man-estate",1],["james-pipe-on-head-lone-man-estate",3],["louisa-weasel-bear",1],["medicine-woman-mousseau",2],["elder-pipe-on-head-1914",2],["mcgregor-james-pipe-on-head",1]]
+      records: [["james-pipe-on-head-lone-man-estate",1],["james-pipe-on-head-lone-man-estate",3],["louisa-weasel-bear",1],["medicine-woman-mousseau",2],["elder-pipe-on-head-1914",2],["mcgregor-james-pipe-on-head",1],["high-hawk-correspondence",1],["high-hawk-correspondence",2],["high-hawk-correspondence",3]]
     },
     james: {
       short: "James identified John Lone Man as his father and Lucinda Pipe on Head as his mother. The claimed grandfather relationship requires evidence of a connection through one of those parents.",
@@ -4967,12 +4969,12 @@
       line: "Coyote Woman's family → Lucinda Pipe on Head",
       gap: "The asserted relationship through Big Foot's sister is not established.",
       chart: "james-pipe-on-head",
-      records: [["lucinda-mclaughlin-1920",1],["mcgregor-james-pipe-on-head",1],["mcgregor-james-pipe-on-head",2],["louisa-weasel-bear",1],["medicine-woman-mousseau",2],["lucinda-high-hawk",1],["lucinda-recalled",1],["high-hawk-correspondence",3]]
+      records: [["lucinda-mclaughlin-1920",1],["mcgregor-james-pipe-on-head",1],["mcgregor-james-pipe-on-head",2],["louisa-weasel-bear",1],["medicine-woman-mousseau",2],["lucinda-high-hawk",1],["lucinda-recalled",1],["high-hawk-correspondence",1],["high-hawk-correspondence",2],["high-hawk-correspondence",3]]
     },
     mary: {
       short: "Grace's probate identifies Mary Horse Woman as her mother and Straw Woman as her maternal grandmother. Agency correspondence documents disputed accounts of Mary's father.",
       chart: "little-finger",
-      records: [["high-hawk-correspondence",3],["grace-black-eagle-probate",2],["straw-woman-horse-woman-census",1],["first-eagle-household-1935",1]]
+      records: [["high-hawk-correspondence",1],["high-hawk-correspondence",2],["high-hawk-correspondence",3],["grace-black-eagle-probate",2],["straw-woman-horse-woman-census",1],["first-eagle-household-1935",1]]
     },
     high: {
       short: "The agency letters document an ongoing inquiry about the claimed half-sibling relationship, including changed and conflicting testimony.",
