@@ -293,7 +293,20 @@
   .fc-quote cite{font:400 .83rem var(--sans);display:block;margin-top:.55rem;color:var(--muted)}
   .fc-verdict{padding:1rem;border:1px solid #b59154;background:var(--gold-soft);border-radius:8px;margin:1.2rem 0}
   .fc-verdict strong{display:block;color:var(--gold);font-size:1.4rem;line-height:1.25}
-  .fc-verdict p{margin:.45rem 0 0}
+  .fc-verdict p{margin:.65rem 0 0;font-size:.92rem}
+  .claim-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 1rem}
+  .claim-jump a{color:var(--gold);font-weight:600;font-size:.85rem;text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:.3rem .55rem}.claim-jump a:hover{text-decoration:underline}
+  .fc-meter-k{display:block;font:600 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+  .fc-meter{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:3px;margin:.75rem 0 .35rem}
+  .fc-meter>span{border-radius:4px;padding:.48rem .2rem;font:600 clamp(.63rem,1.35vw,.8rem) var(--sans);text-align:center;line-height:1.25;border-top:4px solid}
+  .fc-meter-no{background:var(--bg);border-color:#a84d49!important;color:var(--muted)}
+  .fc-meter-yes{background:var(--bg);border-color:#618663!important;color:var(--muted)}
+  .fc-meter-current{background:#e8c176;color:#241b0c;border-color:#a77928!important;outline:2px solid #a77928;outline-offset:1px}
+  .fc-collapse{border-bottom:1px solid var(--line);margin:0;padding:.25rem 0}
+  .fc-collapse>summary{color:var(--gold);font-weight:600;font-size:.92rem;cursor:pointer;padding:.55rem .1rem;line-height:1.4}
+  .fc-collapse[open]>summary{margin-bottom:.5rem}
+  .fc-scope{font-size:.8rem;color:var(--muted);margin:.75rem 0}
+  .fc-collapse>.fc-line{margin:.6rem 0 1rem}
   .fc-line{display:grid;grid-template-columns:1fr minmax(0,1fr);gap:1rem;align-items:start}
   .fc-tree{list-style:none;padding:0;margin:.5rem 0;display:grid;justify-items:center;text-align:center}
   .fc-tree li{width:min(100%,17rem);padding:.5rem .65rem;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);font-weight:600;font-size:.95rem}
@@ -431,7 +444,7 @@
         <a href="#family-he-crow">He Crow / Star Comes Out</a>
         <a href="#family-james-pipe-on-head">Pipe on Head / Broken Nose / Bear Robe</a>
         <a href="#family-little-finger">Little Finger</a>
-        <a href="#fact-check-leonard">Leonard Little Finger fact check</a>
+        <a href="#fact-check-leonard">Claim #1 · Leonard Little Finger</a>
         <a href="#family-high-hawk">High Hawk</a>
         <a href="#family-medicine-woman">Mousseau</a>
         <a href="#family-blue-legs">Blue Legs</a>
@@ -443,6 +456,7 @@
     <div class="wrap">
       <h2 id="claims-h">Disputed claims of direct descent</h2>
       <p class="lede">Read the claim in the speaker’s own words where available, compare the family relationships, and examine the original records. Reported claims without a verified quotation are labeled as such.</p>
+      <nav class="claim-jump" aria-label="Claim links"><a href="#fact-check-leonard">Claim #1 · Leonard Little Finger</a></nav>
       <div class="claims" id="claims-list"></div>
       <div id="claim-attribution-pending"></div>
       <div class="family-records" role="region" aria-labelledby="family-records-heading">
@@ -4487,21 +4501,26 @@
   function littleFingerFactCheck(c, i) {
     return `<article class="claim fact-check" id="fact-check-leonard" aria-labelledby="claim-${i}">
       
-      <h3 id="claim-${i}">Is Leonard Little Finger a direct descendant of Chief Spotted Elk?</h3>
+      <h3 id="claim-${i}">Claim #1 · Leonard Little Finger</h3>
       <h4>His own claim</h4>
       <blockquote class="fc-quote">“my grandfather, John Little Finger, is a direct descendent from Chief Big Foot”
         <cite>Leonard Little Finger, July 1990 interview, National Park Service, Wounded Knee nomination, section 8, p. 29. <a href="https://npgallery.nps.gov/pdfhost/docs/NHLS/Text/66000719.pdf#page=50">Read the original transcript</a>.</cite>
       </blockquote>
-      <div class="fc-context" style="margin:0 0 1rem"><strong>2008 · Lakota Circle Village / Sacred Hoop School</strong>
+      <details class="fc-collapse"><summary>Other public claims and sources</summary><div class="fc-context" style="margin:.6rem 0"><strong>2008 · Lakota Circle Village / Sacred Hoop School</strong>
         <p style="margin:.3rem 0">The school dedication press release identified Leonard as a “great-great grandson of Sitanka, Chief Big Foot” and listed him as the press contact. <a href="https://irp.cdn-website.com/467e951e/files/uploaded/News_release_Sacred_Hoop_School.pdf#page=1">Read the original press release</a>. The same statement appears in the <a href="https://irp.cdn-website.com/467e951e/files/uploaded/2008_NEWSLETTER_MOL.pdf#page=12">August 2008 Mission of Love newsletter</a>.</p>
         <p class="pending" style="margin:.25rem 0;font-size:.85rem">The original Lakota Circle Village website snapshot has not yet been verified. <a href="https://web.archive.org/web/*/http://www.lakotacirclevillage.org/">Search archived website captures</a>.</p>
-      </div>
-      <div class="fc-verdict"><strong>Verdict: Not substantiated</strong><p>The probate records trace Leonard to Yellow Horse. On July 28, 1993, neither tribal enrollment office had located documentation establishing Leonard’s relationship to Chief Spotted Elk.</p></div>
-      <h4>What the tribal enrollment offices reported in 1993</h4>
+      </div></details>
+      <div class="fc-verdict"><span class="fc-meter-k">Truth meter</span><strong>Not substantiated</strong>
+        <div class="fc-meter" role="img" aria-label="Evidence assessment: Not substantiated. Other categories: contradicted and substantiated.">
+          <span class="fc-meter-no">Contradicted</span><span class="fc-meter-current">Not substantiated</span><span class="fc-meter-yes">Substantiated</span>
+        </div><p>The probate records trace Leonard to Yellow Horse. On July 28, 1993, neither tribal enrollment office had located documentation establishing Leonard’s relationship to Chief Spotted Elk.</p></div>
+      <details class="fc-collapse"><summary>1993 tribal enrollment findings</summary>
       <div class="fc-reasons fc-official">
         <div><strong>Oglala Sioux Tribe · Pine Ridge</strong><p>“we do not have any information or any document that shows Mr. Leonard Little Fingers relationship to Chief Big Foot”</p><p>Joan Buckman, Enrollment Clerk, to Mario Gonzalez, July 28, 1993.</p><button class="fc-text-link" data-record="little-finger-enrollment-1993" data-page="1">Read original letter →</button></div>
         <div><strong>Cheyenne River Sioux Tribe</strong><p>“no information was found concerning Leonard Little Finger nor John Red Hair as of today.”</p><p>Enrollment research reply, July 28, 1993. The office said its search would continue.</p><button class="fc-text-link" data-record="little-finger-enrollment-1993" data-page="2">Read original reply →</button></div>
       </div>
+      </details>
+      <details class="fc-collapse"><summary>Compare the claimed and documented family trees</summary>
       <div class="fc-line fc-compare">
         <div class="fc-panel">
           <h4>Claimed descent</h4>
@@ -4542,54 +4561,131 @@
           <p class="fc-key"><span class="fc-key-solid"></span> Documented relationship <span class="fc-key-dotted"></span> Parentage under review</p>
         </div>
       </div>
-      <h4>Why the claim is not substantiated</h4>
+      </details>
+      <details class="fc-collapse"><summary>Why the claim is not substantiated</summary>
       <div class="fc-reasons">
         <div><strong>1. The Yellow Horse name</strong><p>Leonard said his paternal family had used the name for seven generations, estimating it “probably goes back to maybe early 1600s or mid 1600s”. His father Wallace and grandfather John carried the name; Chief Spotted Elk is not identified as Yellow Horse in the records reviewed. Repeated names alone do not prove biological descent. <a href="https://npgallery.nps.gov/pdfhost/docs/NHLS/Text/66000719.pdf#page=54">NPS, section 8, p. 33</a>.</p></div>
         <div><strong>2. John's parents are named</strong><p>John Little Finger and Grace Black Eagle share Yellow Horse and Mary Horse Woman as their parents. Medicine Woman's testimony identifies her sister as Her Looking Horse / Mrs. Black Eagle; the agency correspondence identifies the same woman. These records corroborate Mary's own family. A September 1935 household report confirms that Grace was Robert First Eagle’s wife and that her mother Mary Horse Woman lived with them. <button class="fc-text-link" data-record="first-eagle-household-1935" data-page="1">Read the household report</button>. <button class="fc-text-link" data-record="medicine-woman-mousseau" data-page="2">Read testimony</button> · <button class="fc-text-link" data-record="high-hawk-correspondence" data-page="3">Read agency notice</button>.</p></div>
         <div><strong>3. Grace's grandparents are recorded</strong><p>Grace's probate identifies both paternal grandparents as unknown, not Chief Spotted Elk, a well-known Minneconjou chief. Her maternal grandparents are identified. This is an evidentiary gap, not proof by itself of another father. <button class="fc-text-link" data-record="grace-black-eagle-probate" data-page="2">Grandparents sheet</button>.</p></div>
         <div><strong>4. Yellow Horse's full brother</strong><p>The August 4, 1922 inheritance letter identifies Iron Heart as Yellow Horse's full brother. This offers a way to verify their shared parentage through Iron Heart's records. <button class="fc-text-link" data-record="iron-heart-estate-1922" data-page="1">1922 letter</button>.</p></div>
       </div>
-      <h4>Other inconsistencies in the family account</h4>
+      </details>
+      <details class="fc-collapse"><summary>Other inconsistencies in the family account</summary>
       <div class="fc-reasons fc-context">
         <div><strong>Three different family trees</strong><p>Spotted Elk Tiwahe research notes report three versions, with the earliest identifying a grandmother as Small Tail from a census entry, a name the family researchers dispute. The available 1993 fax chart is privately prepared; it is not an official BIA genealogy determination. <button class="fc-text-link" data-record="little-finger-1993-disputed-chart" data-page="1">View the available chart</button>. The other versions need to be published and compared against the original roll.</p></div>
         <div><strong>Two different men called Big Foot</strong><p>Family research reports that photographs of the Oglala Big Foot were used to illustrate the claimed ancestor. The photographs depict a different person from Minneconjou Chief Spotted Elk. <a href="#compare">Compare identities and photographs</a>.</p></div>
         <div><strong>Enrollment inquiries versus the family tree</strong><p>The available privately prepared chart bears a May 6, 1993 fax header; both enrollment replies are dated July 28, 1993. Neither office had established the relationship then. A chart alone does not establish an official tribal or BIA determination. Later versions and the record of how they were accepted still need to be verified. <button class="fc-text-link" data-record="little-finger-enrollment-1993" data-page="1">Compare the letters</button>.</p></div>
         <div><strong>Family history and cultural practices</strong><p>Jasper knew his relatives, and his tiospaye reports that the Little Finger line did not appear in its family history. The family also recalls different practices concerning burning and burial. Alice Horn Cloud reportedly identified Leonard as her relative in a newspaper article; the original article and precise relationship are still to be verified. These are family accounts and cultural context; they are not biological tests. <button class="fc-text-link" data-record="crazy-horse-band-signatures" data-page="1">Read the 1995 elders' letter concerning Jasper's line</button>.</p></div>
       </div>
-      <h4>Supporting documents</h4>
+      </details>
+      <details class="fc-collapse"><summary>Supporting documents (15 record links)</summary>
       <ul class="fc-evidence">
         <li><button class="btn btn-ghost btn-sm fc-doc" data-record="little-finger-enrollment-1993" data-page="1">July 28, 1993 · Pine Ridge to Mario Gonzalez<span>Open record →</span></button><p>No record documenting Leonard's relationship to Chief Big Foot.</p></li>
         <li><button class="btn btn-ghost btn-sm fc-doc" data-record="little-finger-enrollment-1993" data-page="2">July 28, 1993 · Cheyenne River reply<span>Open record →</span></button><p>No information found as of that date; research was continuing.</p></li>
         <li><button class="btn btn-ghost btn-sm fc-doc" data-record="first-eagle-household-1935" data-page="1">September 1935 · Robert First Eagle household<span>Open record →</span></button><p>Grace was his wife, and her mother Mary Horse Woman lived with them.</p></li><li><button class="btn btn-ghost btn-sm fc-doc" data-record="john-little-finger-estate" data-page="1">1953 · John Little Finger’s heirship order<span>Open record →</span></button><p>Names Yellow Horse and Mary Horse Woman as John’s parents and Wallace as his son.</p></li><li><button class="btn btn-ghost btn-sm fc-doc" data-record="wallace-finger-estate" data-page="1">1990 · Wallace Finger’s heirship order<span>Open record →</span></button><p>Names John as Wallace’s father and Leonard as Wallace’s son.</p></li><li><button class="btn btn-ghost btn-sm fc-doc" data-record="grace-black-eagle-probate" data-page="1">Grace Black Eagle probate · Parents<span>Open record →</span></button><p>Identifies the same parents as John’s order.</p></li><li><button class="btn btn-ghost btn-sm fc-doc" data-record="grace-black-eagle-probate" data-page="2">Grace Black Eagle probate · Grandparents<span>Open record →</span></button><p>Records both paternal grandparents (Yellow Horse’s parents) as unknown. The case cover remains to be confirmed.</p></li><li><button class="btn btn-ghost btn-sm fc-doc" data-record="little-finger-probate-records" data-page="1">December 20, 1917 · Iron Heart estate inquiry<span>Open record →</span></button><p>Reports Iron Heart was Yellow Horse’s brother.</p></li><li><button class="btn btn-ghost btn-sm fc-doc" data-record="iron-heart-estate-1922" data-page="1">August 4, 1922 · Iron Heart estate letter<span>Open record →</span></button><p>Identifies the two men as full brothers and names John, Grace and Justin as Yellow Horse’s children.</p></li><li><button class="btn btn-ghost btn-sm fc-doc" data-record="iron-heart-estate-1922" data-page="2">August 9, 1922 · Agency reply<span>Open record →</span></button><p>Corroborates the family group and the Horse Woman / Black Eagle naming.</p></li><li><button class="btn btn-ghost btn-sm fc-doc" data-record="straw-woman-horse-woman-census" data-page="1">1894–1904 · Black Eagle household censuses<span>Open record →</span></button><p>Nine extracts document Mary Horse Woman, Grace and Straw Woman in the household.</p></li><li><button class="btn btn-ghost btn-sm fc-doc" data-record="little-finger-1993-disputed-chart" data-page="1">May 6, 1993 · Disputed family chart<span>Open record →</span></button><p>Places Chief Big Foot above Yellow Horse. This is a privately prepared chart, not an official genealogy finding.</p></li><li><button class="btn btn-ghost btn-sm fc-doc" data-record="medicine-woman-mousseau" data-page="2">Medicine Woman's sworn testimony<span>Open record →</span></button><p>Identifies Her Looking Horse / Mrs. Black Eagle and names immediate relatives.</p></li><li><button class="btn btn-ghost btn-sm fc-doc" data-record="high-hawk-correspondence" data-page="3">June 7, 1921 · Agency notice<span>Open record →</span></button><p>Identifies Mrs. Black Eagle as Her Looking Horse and discusses disputed kinship testimony.</p></li><li><button class="btn btn-ghost btn-sm fc-doc" data-record="crazy-horse-band-signatures" data-page="1">1995 · Elders' letter regarding Jasper<span>Open record →</span></button><p>Records the signers' recognition of Jasper and his sons; not an independent proof of Leonard's ancestry.</p></li></ul>
-      <aside class="fc-research"><h4>Additional evidence under review: Iron Heart’s parents</h4>
+      </details>
+      <details class="fc-collapse"><summary>Additional evidence under review: Iron Heart’s parents</summary>
+      <aside class="fc-research">
         <p>The working family tree identifies Black Corn (also recorded in research as Wahuwapasapa) and Broken Horn (Bull, Stag or Elk) as the parents of Iron Heart and Yellow Horse. An Ancestry profile reports Indian census entries for Black Corn from 1885 through 1916, including entries identifying her as a mother in 1887 and 1897–1904. The profile is a research lead, not the original census evidence.</p>
         <p><strong>Next verification:</strong> Match Iron Heart to Oglala allotment 496 and retrieve the full census households and his estate testimony; confirm who each relationship refers to, the recorded name variants, and whether the same family is involved. The reported 1907 death date also differs from the 1910 date in the 1922 letter.</p>
-      </aside>
-      <p><strong>Scope:</strong> This review concerns the claimed biological line to Chief Spotted Elk, not Leonard’s Lakota identity, Wounded Knee survivor ancestry, family traditions, or cultural affiliation.</p>
-      <details class="fc-more"><summary>Where the claim appeared in public</summary>${c.appeared.split("\n").map(line => `<p>${txt(line)}</p>`).join("")}<a href="${esc(c.claimUrl)}">Read the 1998 Associated Press account</a></details>
+      </aside></details>
+      <p class="fc-scope"><strong>Scope:</strong> This review concerns the claimed biological line to Chief Spotted Elk, not Leonard’s Lakota identity, Wounded Knee survivor ancestry, family traditions, or cultural affiliation.</p>
+      <details class="fc-collapse"><summary>Where the claim appeared in public</summary>${c.appeared.split("\n").map(line => `<p>${txt(line)}</p>`).join("")}<a href="${esc(c.claimUrl)}">Read the 1998 Associated Press account</a></details>
     </article>`;
   }
 
+
+  const claimBranches = {
+    he: {
+      short: "Louisa's testimony identifies Jackson's father as He Crow. John Weasel Bear was Jackson's stepfather, so this relationship does not establish biological descent through him.",
+      line: "He Crow → Jackson He Crow → later generations",
+      gap: "John Weasel Bear was Jackson's stepfather, not his biological father.",
+      chart: "he-crow",
+      records: [["louisa-weasel-bear",2],["medicine-woman-mousseau",2],["stanley-red-feather",1],["high-hawk-correspondence",5],["jackson-he-crow-estate",1],["jackson-he-crow-estate",2],["moses-he-crow-estate",1]]
+    },
+    pipe: {
+      short: "The Lone Man estate correspondence names John Lone Man and Lucinda Pipe on Head as James's parents. The records reviewed do not establish Chief Spotted Elk as his grandfather.",
+      line: "John Lone Man + Lucinda Pipe on Head → James Pipe on Head → Flossie Pipe on Head (Bear Robe) → later generations",
+      gap: "The asserted connection from James's parents to Chief Spotted Elk has not been established.",
+      chart: "james-pipe-on-head",
+      records: [["james-pipe-on-head-lone-man-estate",1],["james-pipe-on-head-lone-man-estate",3],["louisa-weasel-bear",1],["medicine-woman-mousseau",2],["elder-pipe-on-head-1914",2],["mcgregor-james-pipe-on-head",1]]
+    },
+    james: {
+      short: "James identified John Lone Man as his father and Lucinda Pipe on Head as his mother. The claimed grandfather relationship requires evidence of a connection through one of those parents.",
+      line: "John Lone Man + Lucinda Pipe on Head → James Pipe on Head",
+      gap: "The claimed grandparent relationship is not established.",
+      chart: "james-pipe-on-head",
+      records: [["mcgregor-james-pipe-on-head",1],["james-pipe-on-head-lone-man-estate",1],["james-pipe-on-head-lone-man-estate",3],["louisa-weasel-bear",1],["medicine-woman-mousseau",2],["elder-pipe-on-head-1914",2]]
+    },
+    lucinda: {
+      short: "Louisa's testimony places Lucinda in Coyote Woman's family. The claimed sibling relationship to Big Foot has not been established; upbringing alone does not prove parentage.",
+      line: "Coyote Woman's family → Lucinda Pipe on Head",
+      gap: "The asserted relationship through Big Foot's sister is not established.",
+      chart: "james-pipe-on-head",
+      records: [["louisa-weasel-bear",1],["medicine-woman-mousseau",2],["lucinda-high-hawk",1],["lucinda-recalled",1],["high-hawk-correspondence",3]]
+    },
+    mary: {
+      short: "Grace's probate identifies Mary Horse Woman as her mother and Straw Woman as her maternal grandmother. Agency correspondence documents disputed accounts of Mary's father.",
+      chart: "little-finger",
+      records: [["high-hawk-correspondence",3],["grace-black-eagle-probate",2],["straw-woman-horse-woman-census",1],["first-eagle-household-1935",1]]
+    },
+    high: {
+      short: "The agency letters document an ongoing inquiry about the claimed half-sibling relationship, including changed and conflicting testimony.",
+      chart: "high-hawk",
+      records: [["high-hawk-correspondence",1],["high-hawk-correspondence",2],["high-hawk-correspondence",3],["lucinda-recalled",1],["medicine-woman-mousseau",1],["stanley-red-feather",1]]
+    }
+  };
+  function collapseClaim(label, body) {
+    return '<details class="fc-collapse"><summary>'+label+'</summary>'+body+'</details>';
+  }
+  function claimRecordList(c, branch) {
+    const pointers = [[c.record,c.page || 1],...(branch.records || [])];
+    const seen = new Set();
+    return '<ul class="fc-evidence">'+pointers.map(([id,page])=>{
+      const key=id+':'+page, r=recordById(id), scan=r?.pages[page-1];
+      if(seen.has(key)||!r||r.placeholder||!scan?.src) return '';
+      seen.add(key);
+      return '<li><button class="btn btn-ghost btn-sm fc-doc" data-record="'+esc(id)+'" data-page="'+page+'">'+txt(r.title)+' · page '+page+'<span>Open record →</span></button><p>'+txt(scan.lookFor||scan.caption||'')+'</p></li>';
+    }).join('')+'</ul>';
+  }
   function renderClaims() {
+    let number=0;
+    const nav=[];
     $('#claims-list').innerHTML = DATA.claims.map((c, i) => {
-      if (c.person === "Leonard Little Finger") return littleFingerFactCheck(c, i);
-      const record = c.record && recordById(c.record);
-      const page = c.page || 1;
-      const linked = record && !record.placeholder && record.pages[page - 1]?.src;
-      return `<article class="claim" id="dispute-${i}" aria-labelledby="claim-${i}">
-        <div class="claim-top">
-          <p class="claim-k">${c.kind === "related" ? "Related kinship question" : "Reported claim · exact quotation not verified"}</p>
-          ${c.person ? `<h3 class="claim-text" id="claim-${i}">${txt(c.person)}</h3><p>${txt(c.claim)}</p>` : `<p class="claim-text" id="claim-${i}">${txt(c.claim)}</p>`}
-        </div>
-        <div class="claim-body">
-          <div class="says"><p class="claim-k">${c.kind === "related" ? "What the record says" : "Why the claim is not substantiated"}</p><p>${txt(c.recordSays)}</p>${c.profileLink ? `<a href="#${esc(c.profileLink)}">Compare the three accounts</a>` : ""}</div>
-          <div><p class="claim-k">${c.kind === "related" ? "Where to look" : "Where the claim appeared"}</p>${c.appeared.split("\n").map(line => `<p>${txt(line)}</p>`).join("")}${/^https?:\/\//i.test(c.claimUrl || "") ? `<a href="${esc(c.claimUrl)}">${esc(c.claimLinkLabel || 'Read the public claim')}</a>` : ""}</div>
-          <div><p class="claim-k">Supporting source</p><p>${txt(c.source)}</p>${c.sourceUrl ? `<a href="${esc(c.sourceUrl)}">Read the NPS interview</a>` : ""}</div>
-          ${linked ? `<button class="btn btn-red" data-record="${esc(c.record)}" data-page="${page}">Read the record</button>` : ''}
-          ${[2,3,7].includes(i) ? '<a href="#family-james-pipe-on-head">View the associated family charts</a>' : [4,5].includes(i) ? '<a href="#family-he-crow">View the associated family charts</a>' : ''}
-        </div>
-      </article>`;
+      const related=c.kind==="related", label=c.person||c.claim;
+      const leonard=c.person==="Leonard Little Finger";
+      if(!related){
+        number++;
+        nav.push('<a href="#'+(leonard?'fact-check-leonard':'dispute-'+i)+'">#'+number+' · '+txt(label)+'</a>');
+      }
+      if(leonard) return littleFingerFactCheck(c,i);
+      const branch = ["Frank Starr Comes Out","Francis He Crow","Mike He Crow"].includes(c.person) ? claimBranches.he :
+        ["Richard Broken Nose","Cedric Broken Nose"].includes(c.person) ? claimBranches.pipe :
+        c.person==="James Pipe on Head" ? claimBranches.james :
+        c.person==="Lucinda Pipe on Head" ? claimBranches.lucinda :
+        i===8 ? claimBranches.mary : i===9 ? claimBranches.high : {};
+      const title=related?label:'Claim #'+number+' · '+label;
+      const claimLabel=c.person==="James Pipe on Head"?"Published survivor statement · paraphrased":
+        c.person==="Lucinda Pipe on Head"?"Reported statement · original page pending":"Reported claim · exact quotation not verified";
+      const summary=txt(branch.short||c.recordSays);
+      let html='<article class="claim fact-check" id="dispute-'+i+'" aria-labelledby="claim-'+i+'"><h3 id="claim-'+i+'">'+txt(title)+'</h3>';
+      if(related) html+='<p class="claim-k">Related kinship question</p><p>'+summary+'</p>';
+      else {
+        html+='<p class="claim-k">'+claimLabel+'</p><div class="fc-quote">'+txt(c.claim);
+        if(c.person==="James Pipe on Head") html+='<cite><button class="fc-text-link" data-record="mcgregor-james-pipe-on-head" data-page="1">Read his published statement →</button></cite>';
+        html+='</div><div class="fc-verdict"><span class="fc-meter-k">Truth meter · '+(c.person==="Lucinda Pipe on Head"?'claimed kinship':'claimed direct descent')+'</span><strong>Not substantiated</strong><div class="fc-meter" role="img" aria-label="Evidence assessment: Not substantiated. Other categories: contradicted and substantiated."><span class="fc-meter-no">Contradicted</span><span class="fc-meter-current">Not substantiated</span><span class="fc-meter-yes">Substantiated</span></div><p>'+summary+'</p></div>';
+      }
+      html+=collapseClaim(related?'What the records say':'Why the claim is not substantiated','<p>'+txt(c.recordSays)+'</p>'+(c.profileLink?'<a href="#'+esc(c.profileLink)+'">Compare the three accounts</a>':''));
+      if(branch.chart){
+        const comparison=branch.line?'<div class="fc-reasons"><div><strong>Family identified in records and research</strong><p>'+txt(branch.line)+'</p></div><div><strong>Unestablished connection</strong><p>'+txt(branch.gap)+'</p></div></div>':'';
+        html+=collapseClaim('Family relationships and charts',comparison+'<p><a href="#family-'+branch.chart+'">View the full associated family charts →</a></p>');
+      }
+      html+=collapseClaim(related?'Where to look':'Where the claim appeared in public',c.appeared.split("\n").map(line=>'<p>'+txt(line)+'</p>').join('')+(/^https?:\/\//i.test(c.claimUrl||'')?'<a href="'+esc(c.claimUrl)+'">'+esc(c.claimLinkLabel||'Read the public claim')+'</a>':''));
+      html+=collapseClaim('Supporting documents','<p>'+txt(c.source)+'</p>'+(c.sourceUrl?'<a href="'+esc(c.sourceUrl)+'">Read the original source</a>':'')+claimRecordList(c,branch));
+      if(!related) html+='<p class="fc-scope">This assessment concerns the claimed genealogical relationship only, not tribal identity or cultural affiliation.</p>';
+      return html+'</article>';
     }).join('');
+    $('.claim-jump').innerHTML=nav.join('');
     const pending = DATA.claimAttributionPending || [];
     $('#claim-attribution-pending').innerHTML = pending.length ? `
       <h3>Public statements to verify</h3>
