@@ -613,6 +613,10 @@
         <summary>Read more · Why our family began this research</summary>
         <div class="prose">
         <p>A Pine Ridge family descended from Wounded Knee survivors called themselves the Sitanka Tiwahe and publicly claimed direct descent from Spotted Elk, whom they called Chief Bigfoot. The records we’ve reviewed trace that family to Wounded Knee survivors. We have yet to find a record establishing their direct descent from Spotted Elk. As the claim circulated widely, it overshadowed the documented history of Spotted Elk’s lineal descendants. The Spotted Elk family reached out repeatedly to discuss the records and work through the differences, but each attempt was turned away.</p>
+        <p>Jasper Spotted Elk Jr. knew his relatives. We began asking questions because the stories being told publicly did not match the family relationships Jasper knew or the oral histories passed down in the Spotted Elk tiospaye. We also realized that the photographs being circulated showed a different man. The clues were who his grandmother was and which tribe he belonged to. The story of how Spotted Elk got his name differed from the one our family had been taught. Our family has specific protocols for caring for human remains, including Spotted Elk’s hair, and for caring for certain belongings. The Spotted Elk family would not burn his hair. These were some of the first reasons we began looking for original records.</p>
+        <h3 id="historical-note">How the account reached the public</h3>
+        <p>Federal agency records and survivor statements are the starting point for tracing how Wounded Knee families were described. James Pipe on Head gave a statement at Pine Ridge Agency in 1913 and testified before a House subcommittee in 1938 in support of compensation for survivors. James H. McGregor published his book on the massacre in 1940, including the 1913 statement. <a href="#record/mcgregor-james-pipe-on-head/1">1913 statement in McGregor’s book</a> · <a href="https://ictnews.org/news/stories-from-wounded-knee-133-years-later/">1938 testimony</a> · <a href="https://openlibrary.org/books/OL17630056M/The_Wounded_Knee_massacre">1940 edition</a></p>
+        <p>Family research notes recall seeing McGregor’s book for sale at Mount Rushmore, Crazy Horse Memorial, and a Rapid City bookstore. We are still looking for records of those sales. The 1993 fax shows a later claim about Yellow Horse’s father. The census and probate records here let readers compare specific family relationships with those later claims. <a href="#record/little-finger-1993-disputed-chart/1">1993 chart excerpt</a> · <a href="#kinship">Family charts and sources</a></p>
         <h3>Barre, Massachusetts · early repatriation efforts</h3>
         <p>On September 28, 1994, Jasper Spotted Elk and his sons Richard and Calvin visited Woods Memorial Library seeking the return of his great-grandfather’s hair. The October 6 <em>Barre Gazette</em> reported that the library had received Jasper’s certified family tree. A December 30, 1997 letter documents the competing claims by Jasper and Leonard Little Finger, which were still unresolved.</p>
         <div class="barre-gallery" id="barre-photo-grid" aria-label="Barre family photographs"></div>
@@ -665,14 +669,6 @@
         <div id="family-profiles"></div>
         <div class="related" id="related-charts"></div>
       </div>
-    </div>
-  </section>
-
-  <section id="historical-note" aria-labelledby="historical-note-h">
-    <div class="wrap prose">
-      <h2 id="historical-note-h">How the account reached the public</h2>
-      <p>Federal agency records and survivor statements are the starting point for tracing how Wounded Knee families were described. James Pipe on Head gave a statement at Pine Ridge Agency in 1913 and testified before a House subcommittee in 1938 in support of compensation for survivors. James H. McGregor published his book on the massacre in 1940, including the 1913 statement. <a href="#record/mcgregor-james-pipe-on-head/1">1913 statement in McGregor’s book</a> · <a href="https://ictnews.org/news/stories-from-wounded-knee-133-years-later/">1938 testimony</a> · <a href="https://openlibrary.org/books/OL17630056M/The_Wounded_Knee_massacre">1940 edition</a></p>
-      <p>Family research notes recall seeing McGregor’s book for sale at Mount Rushmore, Crazy Horse Memorial, and a Rapid City bookstore. We are still looking for records of those sales. The 1993 fax shows a later claim about Yellow Horse’s father. The census and probate records here let readers compare specific family relationships with those later claims. <a href="#record/little-finger-1993-disputed-chart/1">1993 chart excerpt</a> · <a href="#kinship">Family charts and sources</a></p>
     </div>
   </section>
 
@@ -5339,6 +5335,7 @@
     if (!profile) return;
     let details = profile.closest('details');
     while (details) { details.open = true; details = details.parentElement?.closest('details'); }
+    if (profile.id === 'historical-note') requestAnimationFrame(() => profile.scrollIntoView({ block: 'start' }));
     if (location.hash.startsWith('#profile-') || profile.closest('.fc-full-charts, .direct-extra')) requestAnimationFrame(() => { drawAll(); profile.scrollIntoView({ block: 'start' }); });
   }
   window.addEventListener('hashchange', () => {
