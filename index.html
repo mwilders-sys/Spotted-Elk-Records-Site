@@ -342,13 +342,13 @@
   .fact-check h4{margin:1.4rem 0 .55rem;font-family:var(--serif);font-size:1.15rem}
   .fc-quote{margin:.65rem 0 1.15rem;padding:.85rem 1rem;background:var(--bg);border-left:3px solid var(--gold);font-family:var(--serif);font-size:1.1rem}
   .fc-quote cite{font:400 .83rem var(--sans);display:block;margin-top:.55rem;color:var(--muted)}
-  .fc-verdict{padding:1rem;border:1px solid #b59154;background:var(--gold-soft);border-radius:8px;margin:1.2rem 0}
-  .fc-verdict strong{display:block;color:var(--gold);font-size:1.4rem;line-height:1.25}
+  .fc-verdict,.lineage-meter{margin:.55rem 0 .8rem}
+  .fc-verdict > strong,.lineage-meter > strong{display:block;color:var(--ivory);font-size:1.4rem;line-height:1.25}
   .fc-verdict p{margin:.65rem 0 0;font-size:.92rem}
   .claim-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 1rem}
   .claim-jump a{color:var(--gold);font-weight:600;font-size:.85rem;text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:.3rem .55rem}.claim-jump a:hover{text-decoration:underline}
   .fc-meter-k{display:block;font:600 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
-  .fc-meter{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:3px;margin:.75rem 0 .35rem}
+  .fc-meter{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:3px;max-width:32rem;margin:.35rem 0 0}
   .fc-meter>span{border-radius:4px;padding:.48rem .2rem;font:600 clamp(.63rem,1.35vw,.8rem) var(--sans);text-align:center;line-height:1.25;border-top:4px solid}
   .fc-meter>span{background:var(--bg);color:var(--muted)}
   .fc-meter .fc-meter-no{border-color:#9d6b68}
@@ -358,8 +358,6 @@
   .fc-meter .fc-meter-no.fc-meter-current{background:#c99f9a;color:#422522}
   .fc-meter .fc-meter-current:nth-child(2){background:#cbb982;color:#342c16}
   .fc-meter .fc-meter-yes.fc-meter-current{background:#a4ba9a;color:#243624}
-  .lineage-meter{max-width:32rem;margin:.55rem 0 .8rem}
-  .lineage-meter .fc-meter{margin:.35rem 0 0}
   .fc-collapse{border-bottom:1px solid var(--line);margin:0;padding:.25rem 0}
   .fc-collapse>summary{color:var(--gold);font-weight:600;font-size:.92rem;cursor:pointer;padding:.55rem .1rem;line-height:1.4}
   .fc-collapse[open]>summary{margin-bottom:.5rem}
@@ -499,8 +497,6 @@
   .kinship-detail p{margin:.25rem 0}
   .kinship-credit{color:var(--muted);margin:.75rem 0 0}
   @media(min-width:760px){.kinship-lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .fc-verdict{background:var(--surface-2);border-color:#727a84}
-  .fc-verdict strong{color:var(--ivory)}
   .kinship-lines .descent-status.direct{color:#79dc92}
   .kinship-lines .descent-status.contradicted{color:#ffa8a3}
   .meter-key{font-size:.875rem}
