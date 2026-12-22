@@ -495,6 +495,15 @@
   .fc-verdict.fc-contradicted{border-color:#e07d79;background:#39201f}
   .fc-verdict.fc-contradicted strong{color:#ffaaa5}
   .fc-contradicted .fc-meter-no{background:#ab302e;color:#fff;font-weight:700}
+  .fc-meter .fc-meter-no{background:#f8dbd9;color:#751e1c}
+  .fc-meter .fc-meter-yes{background:#d9eedc;color:#184c28}
+  .fc-meter .fc-meter-current{background:#e5e7eb;color:#242a31;border-color:#727a84!important;outline-color:#727a84}
+  .fc-contradicted .fc-meter .fc-meter-no{background:#ab302e;color:#fff}
+  .fc-verdict:not(.fc-contradicted){background:var(--surface-2);border-color:#727a84}
+  .fc-verdict:not(.fc-contradicted) strong{color:var(--ivory)}
+  .kinship-lines .descent-status.direct{color:#79dc92}
+  .kinship-lines .descent-status.contradicted{color:#ffa8a3}
+  .meter-key{font-size:.875rem}
 </style>
 </head>
 <body>
@@ -723,6 +732,7 @@
   <section id="claims" aria-labelledby="claims-h">
     <div class="wrap">
       <h2 id="claims-h">Disputed claims of direct descent</h2>
+      <p class="meter-key"><strong>Contradicted</strong> · records conflict with the specific link. <strong>Unestablished</strong> · the records reviewed leave the link unresolved. <strong>Substantiated</strong> · records support the link.</p>
       <p class="lede">Read the claim in the speaker’s own words where available, compare the family relationships, and examine the original records. Reported claims without a verified quotation are labeled as such.</p>
       <nav class="claim-jump" aria-label="Claim links"><a href="#fact-check-leonard">Claim #1 · Leonard Little Finger</a></nav>
       <div class="claims" id="claims-list"></div>
@@ -776,10 +786,10 @@
         <details><summary><strong>Richard line</strong><span class="descent-status direct">Direct descent documented</span></summary><div class="kinship-detail"><p>Angela Richard, Pete Richard Sr., Pete Richard Jr.</p><p><strong>Sources reviewed</strong> · Probate, estate, census, and land records</p><p><strong>Finding</strong> · Direct descent documented in primary sources.</p></div></details>
         <details><summary><strong>Garnier line</strong><span class="descent-status direct">Direct descent documented</span></summary><div class="kinship-detail"><p>Christine Garnier, Tiny Garnier, Madeline Garnier, Dirk Garnier</p><p><strong>Sources reviewed</strong> · Probate, estate, census, and land records</p><p><strong>Finding</strong> · Direct descent documented in primary sources.</p></div></details>
         <details><summary><strong>Running Eagle line</strong><span class="descent-status ">Research in progress</span></summary><div class="kinship-detail"><p>Matthew Running Eagle, Barney Running Eagle</p><p><strong>Sources reviewed</strong> · Research in progress</p><p><strong>Finding</strong> · Research in progress.</p><p>Closely related branch.</p></div></details>
-        <details><summary><strong>He Crow line</strong><span class="descent-status unestablished">Direct descent unestablished</span></summary><div class="kinship-detail"><p>Mike He Crow</p><p><strong>Sources reviewed</strong> · Probate records, census records, and marriage timeline</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Independent line with later marital ties.</p></div></details>
-        <details><summary><strong>Pipe on Head / Lone Man / Broken Nose line</strong><span class="descent-status unestablished">Sources conflict with claim</span></summary><div class="kinship-detail"><p>Richard Broken Nose, Cedric Broken Nose</p><p><strong>Sources reviewed</strong> · Probate records, testimony, documentary and radio interviews, U.S. Park Service interviews, and Congressional Record attribution</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed; primary sources conflict with the public attribution.</p><p>Kinship cluster documented in primary sources, with conflicting testimony about some family relationships. The claimed direct link requires specific evidence.</p></div></details>
+        <details><summary><strong>He Crow line</strong><span class="descent-status contradicted">Claimed link conflicts with testimony</span></summary><div class="kinship-detail"><p>Mike He Crow</p><p><strong>Sources reviewed</strong> · Probate records, census records, and marriage timeline</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Independent line with later marital ties.</p></div></details>
+        <details><summary><strong>Pipe on Head / Lone Man / Broken Nose line</strong><span class="descent-status contradicted">Sources conflict with claim</span></summary><div class="kinship-detail"><p>Richard Broken Nose, Cedric Broken Nose</p><p><strong>Sources reviewed</strong> · Probate records, testimony, documentary and radio interviews, U.S. Park Service interviews, and Congressional Record attribution</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed; primary sources conflict with the public attribution.</p><p>Kinship cluster documented in primary sources, with conflicting testimony about some family relationships. The claimed direct link requires specific evidence.</p></div></details>
         <details><summary><strong>W High Hawk line</strong><span class="descent-status unestablished">Direct descent unestablished</span></summary><div class="kinship-detail"><p><strong>Sources reviewed</strong> · Probate testimony and records</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Kinship cluster documented in primary sources, with conflicting testimony about some family relationships.</p></div></details>
-        <details><summary><strong>Little Finger / Yellow Horse line</strong><span class="descent-status unestablished">Direct descent unestablished</span></summary><div class="kinship-detail"><p>Leonard Little Finger</p><p><strong>Sources reviewed</strong> · Probate records, census records, documentary and radio interviews, and U.S. Park Service interviews</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Independent documented line.</p></div></details>
+        <details><summary><strong>Little Finger / Yellow Horse line</strong><span class="descent-status contradicted">Claimed link conflicts with testimony</span></summary><div class="kinship-detail"><p>Leonard Little Finger</p><p><strong>Sources reviewed</strong> · Probate records, census records, documentary and radio interviews, and U.S. Park Service interviews</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Independent documented line.</p></div></details>
         <details><summary><strong>Starr Comes Out line</strong><span class="descent-status unestablished">Direct descent unestablished</span></summary><div class="kinship-detail"><p>Frank Star Comes Out</p><p><strong>Sources reviewed</strong> · Marriage records and family ties</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Connection to the He Crow line.</p></div></details>
         <details><summary><strong>Mousseau line</strong><span class="descent-status unestablished">Direct descent unestablished</span></summary><div class="kinship-detail"><p><strong>Sources reviewed</strong> · Probate review in progress</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Kinship cluster documented in primary sources, with conflicting testimony about some family relationships.</p></div></details>
       </div>
@@ -4940,10 +4950,12 @@
         <p style="margin:.3rem 0">The school dedication press release identified Leonard as a “great-great grandson of Sitanka, Chief Big Foot” and listed him as the press contact. <a href="https://irp.cdn-website.com/467e951e/files/uploaded/News_release_Sacred_Hoop_School.pdf#page=1">Read the original press release</a>. The same statement appears in the <a href="https://irp.cdn-website.com/467e951e/files/uploaded/2008_NEWSLETTER_MOL.pdf#page=12">August 2008 Mission of Love newsletter</a>.</p>
         <p class="pending" style="margin:.25rem 0;font-size:.85rem">The original Lakota Circle Village website snapshot has not yet been verified. <a href="https://web.archive.org/web/*/http://www.lakotacirclevillage.org/">Search archived website captures</a>.</p>
       </div></details>
-      <div class="fc-verdict"><span class="fc-meter-k">Truth meter</span><strong>Not substantiated</strong>
-        <div class="fc-meter" role="img" aria-label="Evidence assessment: Not substantiated. Other categories: contradicted and substantiated.">
-          <span class="fc-meter-no">Contradicted</span><span class="fc-meter-current">Not substantiated</span><span class="fc-meter-yes">Substantiated</span>
-        </div><p>The probate records trace Leonard to Yellow Horse. On July 28, 1993, neither tribal enrollment office had located documentation establishing Leonard’s relationship to Chief Spotted Elk.</p></div>
+      <div class="fc-verdict fc-contradicted">
+        <span class="fc-meter-k">Truth meter · Chief Spotted Elk as Yellow Horse’s father</span>
+        <strong>Contradicted by the records</strong>
+        <div class="fc-meter" aria-hidden="true"><span class="fc-meter-no">Contradicted</span><span>Unestablished</span><span class="fc-meter-yes">Substantiated</span></div>
+        <p>The Spotted Elk Tiwahe’s reading of the family testimony identifies Broken Horn Bull as the father of Yellow Horse and Iron Heart. That conflicts with the submitted tree naming Chief Spotted Elk as Yellow Horse’s father. The August 1922 estate letter identifies Yellow Horse and Iron Heart as full brothers.</p>
+      </div>
       <details class="fc-collapse"><summary>1993 tribal enrollment findings</summary>
       <div class="fc-reasons fc-official">
         <div><strong>Oglala Sioux Tribe · Pine Ridge</strong><p>“we do not have any information or any document that shows Mr. Leonard Little Fingers relationship to Chief Big Foot”</p><p>Joan Buckman, Enrollment Clerk, to Mario Gonzalez, July 28, 1993.</p><button class="fc-text-link" data-record="little-finger-enrollment-1993" data-page="1">Read original letter →</button></div>
@@ -4954,9 +4966,9 @@
       <div class="fc-line fc-compare">
         <div class="fc-panel">
           <h4>Claimed descent</h4>
-          <ol class="fc-tree" aria-label="Claimed descent with unsubstantiated father-son relationship">
+          <ol class="fc-tree" aria-label="Claimed descent with disputed father–son relationship">
             <li class="claimed">Chief Spotted Elk<br><small>Opan Gleska</small></li>
-            <li class="break-link">Father–son link not established</li>
+            <li class="break-link">Father–son link disputed by family testimony</li>
             <li>Yellow Horse</li><li class="connector" aria-hidden="true">↓</li>
             <li>John Little Finger</li><li class="connector" aria-hidden="true">↓</li>
             <li>Wallace Little Finger</li><li class="connector" aria-hidden="true">↓</li>
@@ -4992,7 +5004,7 @@
         </div>
       </div>
       </details>
-      <details class="fc-collapse"><summary>Why the claim is not substantiated</summary>
+      <details class="fc-collapse"><summary>What the testimony and probate records say</summary>
       <div class="fc-reasons">
         <div><strong>1. The Yellow Horse name</strong><p>Leonard said his paternal family had used the name for seven generations, estimating it “probably goes back to maybe early 1600s or mid 1600s”. His father Wallace and grandfather John carried the name; Chief Spotted Elk is not identified as Yellow Horse in the records reviewed. Repeated names alone do not prove biological descent. <a href="https://npgallery.nps.gov/pdfhost/docs/NHLS/Text/66000719.pdf#page=54">NPS, section 8, p. 33</a>.</p></div>
         <div><strong>2. John's parents are named</strong><p>John Little Finger and Grace Black Eagle share Yellow Horse and Mary Horse Woman as their parents. Medicine Woman's testimony identifies her sister as Her Looking Horse / Mrs. Black Eagle; the agency correspondence identifies the same woman. These records corroborate Mary's own family. A September 1935 household report confirms that Grace was Robert First Eagle’s wife and that her mother Mary Horse Woman lived with them. <button class="fc-text-link" data-record="first-eagle-household-1935" data-page="1">Read the household report</button>. <button class="fc-text-link" data-record="medicine-woman-mousseau" data-page="2">Read testimony</button> · <button class="fc-text-link" data-record="high-hawk-correspondence" data-page="3">Read agency notice</button>.</p></div>
@@ -5083,10 +5095,18 @@
     }).join('')+'</ul>';
   }
   function descentVerdict(person) {
+    if (person === "Lucinda Pipe on Head") {
+      return {
+        scope: "accounts of Lucinda at Wounded Knee",
+        label: "Conflicting testimony",
+        meterLabel: "Conflicting",
+        finding: "Lucinda’s 1920 statement says she reached Wounded Knee Creek after the massacre. James’s 1913 account places his mother with him during the shooting. If he meant Lucinda in that passage, the accounts conflict. Whether Lucinda’s mother was Big Foot’s sister remains unresolved."
+      };
+    }
     if (["Frank Star Comes Out", "Francis He Crow", "Mike He Crow"].includes(person)) {
       return {
         scope: "descent through John Weasel Bear",
-        finding: "Louisa’s probate testimony names He Crow as Jackson’s father. John Weasel Bear married Louisa later and was Jackson’s stepfather."
+        finding: "Louisa’s probate testimony names He Crow as Jackson’s father. John Weasel Bear married Louisa later and was Jackson’s stepfather. Medicine Woman Mousseau’s testimony also identifies He Crow’s father as Shedding Bear or Hungry, identified as Turtle Bear in the Spotted Elk Tiwahe’s reading."
       };
     }
     if (["James Pipe on Head", "Richard Broken Nose", "Cedric Broken Nose"].includes(person)) {
@@ -5132,12 +5152,12 @@
         if (contradiction) {
           html += `<div class="fc-verdict fc-contradicted">
             <span class="fc-meter-k">Truth meter · ${esc(contradiction.scope)}</span>
-            <strong>Contradicted by the records</strong>
-            <div class="fc-meter" aria-hidden="true"><span class="fc-meter-no">Contradicted</span><span>Not substantiated</span><span class="fc-meter-yes">Substantiated</span></div>
+            <strong>${esc(contradiction.label || "Contradicted by the records")}</strong>
+            <div class="fc-meter" aria-hidden="true"><span class="fc-meter-no">${esc(contradiction.meterLabel || "Contradicted")}</span><span>Unestablished</span><span class="fc-meter-yes">Substantiated</span></div>
             <p>${txt(contradiction.finding)}</p>
           </div>`;
         } else {
-          html+='<div class="fc-verdict"><span class="fc-meter-k">Truth meter · '+(c.person==="Lucinda Pipe on Head"?'claimed kinship':'claimed direct descent')+'</span><strong>Not substantiated</strong><div class="fc-meter" role="img" aria-label="Evidence assessment: Not substantiated. Other categories: contradicted and substantiated."><span class="fc-meter-no">Contradicted</span><span class="fc-meter-current">Not substantiated</span><span class="fc-meter-yes">Substantiated</span></div><p>'+summary+'</p></div>';
+          html+='<div class="fc-verdict"><span class="fc-meter-k">Truth meter · '+(c.person==="Lucinda Pipe on Head"?'claimed kinship':'claimed direct descent')+'</span><strong>Unestablished in the records reviewed</strong><div class="fc-meter" role="img" aria-label="Evidence assessment: Unestablished in the records reviewed. Other categories: contradicted and substantiated."><span class="fc-meter-no">Contradicted</span><span class="fc-meter-current">Unestablished</span><span class="fc-meter-yes">Substantiated</span></div><p>'+summary+'</p></div>';
         }
       }
       html+=collapseClaim(related || contradiction ? 'What the records say' : 'Why the claim is not substantiated','<p>'+txt(c.recordSays)+'</p>'+(c.profileLink?'<a href="#'+esc(c.profileLink)+'">Compare the three accounts</a>':''));
