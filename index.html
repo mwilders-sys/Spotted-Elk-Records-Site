@@ -492,13 +492,12 @@
   .kinship-detail p{margin:.25rem 0}
   .kinship-credit{color:var(--muted);margin:.75rem 0 0}
   @media(min-width:760px){.kinship-lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .fc-meter .fc-meter-current{background:#e5e7eb;color:#242a31;border-color:#727a84!important;outline-color:#727a84}
   .fc-verdict{background:var(--surface-2);border-color:#727a84}
   .fc-verdict strong{color:var(--ivory)}
-  .fc-contradicted .fc-meter .fc-meter-current{background:#e3b9b6;color:#4e2220;border-color:#a66b67!important;outline-color:#a66b67}
   .kinship-lines .descent-status.direct{color:#79dc92}
   .kinship-lines .descent-status.contradicted{color:#ffa8a3}
   .meter-key{font-size:.875rem}
+  .fc-meter .fc-meter-no.fc-meter-current{background:#e3b9b6;color:#4e2220;border-color:#a66b67!important;outline-color:#a66b67}
 </style>
 </head>
 <body>
@@ -4948,7 +4947,7 @@
       <div class="fc-verdict fc-contradicted">
         <span class="fc-meter-k">Truth meter · Chief Spotted Elk as Yellow Horse’s father</span>
         <strong>Contradicted by the records</strong>
-        <div class="fc-meter" aria-hidden="true"><span class="fc-meter-no">Contradicted</span><span class="fc-meter-current">Contradicted by records</span><span class="fc-meter-yes">Substantiated</span></div>
+        <div class="fc-meter" aria-hidden="true"><span class="fc-meter-no fc-meter-current">Contradicted</span><span>Unestablished</span><span class="fc-meter-yes">Substantiated</span></div>
         <p>The Spotted Elk Tiwahe’s reading of the family testimony identifies Broken Horn Bull as the father of Yellow Horse and Iron Heart. That conflicts with the submitted tree naming Chief Spotted Elk as Yellow Horse’s father. The August 1922 estate letter identifies Yellow Horse and Iron Heart as full brothers.</p>
       </div>
       <details class="fc-collapse"><summary>1993 tribal enrollment findings</summary>
@@ -5107,7 +5106,7 @@
     if (["James Pipe on Head", "Richard Broken Nose", "Cedric Broken Nose"].includes(person)) {
       return {
         scope: "Chief Spotted Elk as James Pipe on Head’s grandfather",
-        finding: "The Lone Man estate correspondence names John Lone Man as James’s father. That conflicts with the asserted paternal link. On the maternal side, the Spotted Elk Tiwahe’s reading of the probate testimony identifies Lucinda’s father as Turtle Bear."
+        finding: "In the Lone Man estate correspondence, the Standing Rock superintendent reports that James named John Lone Man as his father and Lucinda Pipe on Head as his mother. In the Spotted Elk Tiwahe’s reading of the probate testimony, Lucinda’s father was Shedding Bear or Hungry, identified as Turtle Bear. The family’s assessment concerns the specific grandfather link."
       };
     }
     return null;
@@ -5148,7 +5147,7 @@
           html += `<div class="fc-verdict fc-contradicted">
             <span class="fc-meter-k">Truth meter · ${esc(contradiction.scope)}</span>
             <strong>${esc(contradiction.label || "Contradicted by the records")}</strong>
-            <div class="fc-meter" aria-hidden="true"><span class="fc-meter-no">Contradicted</span><span class="fc-meter-current">${esc(contradiction.meterLabel || "Contradicted by records")}</span><span class="fc-meter-yes">Substantiated</span></div>
+            <div class="fc-meter" aria-hidden="true"><span class="fc-meter-no${contradiction.meterLabel ? "" : " fc-meter-current"}">Contradicted</span><span${contradiction.meterLabel ? ' class="fc-meter-current"' : ""}>${esc(contradiction.meterLabel || "Unestablished")}</span><span class="fc-meter-yes">Substantiated</span></div>
             <p>${txt(contradiction.finding)}</p>
           </div>`;
         } else {
