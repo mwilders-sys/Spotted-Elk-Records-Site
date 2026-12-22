@@ -5095,14 +5095,6 @@
     }).join('')+'</ul>';
   }
   function descentVerdict(person) {
-    if (person === "Lucinda Pipe on Head") {
-      return {
-        scope: "accounts of Lucinda at Wounded Knee",
-        label: "Conflicting testimony",
-        meterLabel: "Conflicting",
-        finding: "Lucinda’s 1920 statement says she reached Wounded Knee Creek after the massacre. James’s 1913 account places his mother with him during the shooting. If he meant Lucinda in that passage, the accounts conflict. Whether Lucinda’s mother was Big Foot’s sister remains unresolved."
-      };
-    }
     if (["Frank Star Comes Out", "Francis He Crow", "Mike He Crow"].includes(person)) {
       return {
         scope: "descent through John Weasel Bear",
@@ -5152,8 +5144,8 @@
         if (contradiction) {
           html += `<div class="fc-verdict fc-contradicted">
             <span class="fc-meter-k">Truth meter · ${esc(contradiction.scope)}</span>
-            <strong>${esc(contradiction.label || "Contradicted by the records")}</strong>
-            <div class="fc-meter" aria-hidden="true"><span class="fc-meter-no">${esc(contradiction.meterLabel || "Contradicted")}</span><span>Unestablished</span><span class="fc-meter-yes">Substantiated</span></div>
+            <strong>Contradicted by the records</strong>
+            <div class="fc-meter" aria-hidden="true"><span class="fc-meter-no">Contradicted</span><span>Unestablished</span><span class="fc-meter-yes">Substantiated</span></div>
             <p>${txt(contradiction.finding)}</p>
           </div>`;
         } else {
