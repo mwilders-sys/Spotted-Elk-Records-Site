@@ -480,6 +480,18 @@
   .intro-grid.intro-single{grid-template-columns:minmax(0,1fr)}
   .intro-single .intro-copy{max-width:58rem}
 
+
+  .kinship-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.35rem 1rem;margin:1rem 0 .5rem}
+  .kinship-heading h3{margin:0}
+  .kinship-heading a,.kinship-credit{font-size:.875rem}
+  .kinship-lines{display:grid;gap:0 1.25rem;align-items:start}
+  .kinship-lines details{border-bottom:1px solid var(--line);min-width:0}
+  .kinship-lines summary{cursor:pointer;padding:.5rem 0;font-size:.9rem}
+  .kinship-lines summary span{display:block;margin:.05rem 0 0 1rem;font-size:.8rem}
+  .kinship-detail{padding:0 .25rem .5rem 1rem;font-size:.875rem}
+  .kinship-detail p{margin:.25rem 0}
+  .kinship-credit{color:var(--muted);margin:.75rem 0 0}
+  @media(min-width:760px){.kinship-lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -748,31 +760,27 @@
   <section id="kinship" aria-labelledby="kin-h">
     <div class="wrap">
       <h2 id="kin-h">Lakota Kinship Clusters and Public Claims of Descent from Chief Spotted Elk</h2>
-      <p class="lede">This section grew out of public claims of descent from Chief Spotted Elk made by members of the families discussed here. It also includes documented branches for comparison. The charts show how people appear in the records through parentage, marriage, stepfamily ties, and shared households. The Disputed Claims section identifies who made each reported claim, and what the records say about the family relationships.</p>
+      <p class="lede">Compare public claims of descent from Chief Spotted Elk with records of parentage, marriage, stepfamily ties, and shared households.</p>
 
-      <h3>Primary Source Documentary Evidence</h3>
-      <p><strong>Archival source credit.</strong> The federal archival records used in this research were originally retrieved from the National Archives and Records Administration (NARA) at Kansas City.</p>
-      <div class="descent-table-wrap" role="region" aria-label="Kinship and descent comparison" tabindex="0">
-        <table class="descent-table">
-          <caption class="sr-only">Evidence summary by family line</caption>
-          <thead><tr><th scope="col">Family / Line</th><th scope="col">Sources Reviewed</th><th scope="col">Direct Descent from Chief Spotted Elk</th><th scope="col">Historical Reading</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Spotted Elk surname line<span class="line-members">Calvin Spotted Elk</span></th><td>Probate, estate, census, and land records</td><td class="descent-status direct">Direct descent documented in primary sources</td><td>Direct documented branch</td></tr>
-            <tr><th scope="row">Richard (“Dick”) Spotted Elk line</th><td>Probate and continuity records</td><td class="descent-status direct">Direct descent documented in primary sources</td><td>Direct documented branch</td></tr>
-            <tr><th scope="row">Weasel Bear line<span class="line-members">Joelle Follows</span></th><td>Interagency correspondence, history card, probate records, and oral history</td><td class="descent-status other">Collateral family connection documented</td><td>Closely related branch</td></tr>
-            <tr><th scope="row">Richard line<span class="line-members">Angela Richard, Pete Richard Sr., Pete Richard Jr.</span></th><td>Probate, estate, census, and land records</td><td class="descent-status direct">Direct descent documented in primary sources</td><td>Direct documented branch</td></tr>
-            <tr><th scope="row">Garnier line<span class="line-members">Christine Garnier, Tiny Garnier, Madeline Garnier, Dirk Garnier</span></th><td>Probate, estate, census, and land records</td><td class="descent-status direct">Direct descent documented in primary sources</td><td>Direct documented branch</td></tr>
-            <tr><th scope="row">Running Eagle line<span class="line-members">Matthew Running Eagle, Barney Running Eagle</span></th><td>Research in progress</td><td>Research in progress</td><td>Closely related branch</td></tr>
-            <tr><th scope="row">He Crow line<span class="line-members">Mike He Crow</span></th><td>Probate records, census records, and marriage timeline</td><td class="descent-status unestablished">Direct descent has not been established in the records reviewed</td><td>Independent line with later marital ties</td></tr>
-            <tr><th scope="row">Pipe on Head / Lone Man / Broken Nose line<span class="line-members">Richard Broken Nose, Cedric Broken Nose</span></th><td>Probate records, testimony, documentary and radio interviews, U.S. Park Service interviews, and Congressional Record attribution</td><td class="descent-status unestablished">Direct descent has not been established in the records reviewed; primary sources conflict with the public attribution</td><td>Kinship cluster documented in primary sources, with conflicting testimony about some family relationships. The claimed direct link requires specific evidence.</td></tr>
-            <tr><th scope="row">W High Hawk line</th><td>Probate testimony and records</td><td class="descent-status unestablished">Direct descent has not been established in the records reviewed</td><td>Kinship cluster documented in primary sources, with conflicting testimony about some family relationships</td></tr>
-            <tr><th scope="row">Little Finger / Yellow Horse line<span class="line-members">Leonard Little Finger</span></th><td>Probate records, census records, documentary and radio interviews, and U.S. Park Service interviews</td><td class="descent-status unestablished">Direct descent has not been established in the records reviewed</td><td>Independent documented line</td></tr>
-            <tr><th scope="row">Starr Comes Out line<span class="line-members">Frank Star Comes Out</span></th><td>Marriage records and family ties</td><td class="descent-status unestablished">Direct descent has not been established in the records reviewed</td><td>Connection to the He Crow line</td></tr>
-            <tr><th scope="row">Mousseau line</th><td>Probate review in progress</td><td class="descent-status unestablished">Direct descent has not been established in the records reviewed</td><td>Kinship cluster documented in primary sources, with conflicting testimony about some family relationships</td></tr>
-          </tbody>
-        </table>
+      <div class="kinship-heading">
+        <h3>Evidence by family line</h3>
+        <a href="#claims">Disputed claims and family charts →</a>
       </div>
-      <p><a href="#claims">View the disputed claims and their supporting family charts.</a></p>
+      <div class="kinship-lines">
+        <details><summary><strong>Spotted Elk surname line</strong><span class="descent-status direct">Direct descent documented</span></summary><div class="kinship-detail"><p>Calvin Spotted Elk</p><p><strong>Sources reviewed</strong> · Probate, estate, census, and land records</p><p><strong>Finding</strong> · Direct descent documented in primary sources.</p></div></details>
+        <details><summary><strong>Richard (“Dick”) Spotted Elk line</strong><span class="descent-status direct">Direct descent documented</span></summary><div class="kinship-detail"><p><strong>Sources reviewed</strong> · Probate and continuity records</p><p><strong>Finding</strong> · Direct descent documented in primary sources.</p></div></details>
+        <details><summary><strong>Weasel Bear line</strong><span class="descent-status other">Collateral connection documented</span></summary><div class="kinship-detail"><p>Joelle Follows</p><p><strong>Sources reviewed</strong> · Interagency correspondence, history card, probate records, and oral history</p><p><strong>Finding</strong> · Collateral family connection documented.</p><p>Closely related branch.</p></div></details>
+        <details><summary><strong>Richard line</strong><span class="descent-status direct">Direct descent documented</span></summary><div class="kinship-detail"><p>Angela Richard, Pete Richard Sr., Pete Richard Jr.</p><p><strong>Sources reviewed</strong> · Probate, estate, census, and land records</p><p><strong>Finding</strong> · Direct descent documented in primary sources.</p></div></details>
+        <details><summary><strong>Garnier line</strong><span class="descent-status direct">Direct descent documented</span></summary><div class="kinship-detail"><p>Christine Garnier, Tiny Garnier, Madeline Garnier, Dirk Garnier</p><p><strong>Sources reviewed</strong> · Probate, estate, census, and land records</p><p><strong>Finding</strong> · Direct descent documented in primary sources.</p></div></details>
+        <details><summary><strong>Running Eagle line</strong><span class="descent-status ">Research in progress</span></summary><div class="kinship-detail"><p>Matthew Running Eagle, Barney Running Eagle</p><p><strong>Sources reviewed</strong> · Research in progress</p><p><strong>Finding</strong> · Research in progress.</p><p>Closely related branch.</p></div></details>
+        <details><summary><strong>He Crow line</strong><span class="descent-status unestablished">Direct descent unestablished</span></summary><div class="kinship-detail"><p>Mike He Crow</p><p><strong>Sources reviewed</strong> · Probate records, census records, and marriage timeline</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Independent line with later marital ties.</p></div></details>
+        <details><summary><strong>Pipe on Head / Lone Man / Broken Nose line</strong><span class="descent-status unestablished">Sources conflict with claim</span></summary><div class="kinship-detail"><p>Richard Broken Nose, Cedric Broken Nose</p><p><strong>Sources reviewed</strong> · Probate records, testimony, documentary and radio interviews, U.S. Park Service interviews, and Congressional Record attribution</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed; primary sources conflict with the public attribution.</p><p>Kinship cluster documented in primary sources, with conflicting testimony about some family relationships. The claimed direct link requires specific evidence.</p></div></details>
+        <details><summary><strong>W High Hawk line</strong><span class="descent-status unestablished">Direct descent unestablished</span></summary><div class="kinship-detail"><p><strong>Sources reviewed</strong> · Probate testimony and records</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Kinship cluster documented in primary sources, with conflicting testimony about some family relationships.</p></div></details>
+        <details><summary><strong>Little Finger / Yellow Horse line</strong><span class="descent-status unestablished">Direct descent unestablished</span></summary><div class="kinship-detail"><p>Leonard Little Finger</p><p><strong>Sources reviewed</strong> · Probate records, census records, documentary and radio interviews, and U.S. Park Service interviews</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Independent documented line.</p></div></details>
+        <details><summary><strong>Starr Comes Out line</strong><span class="descent-status unestablished">Direct descent unestablished</span></summary><div class="kinship-detail"><p>Frank Star Comes Out</p><p><strong>Sources reviewed</strong> · Marriage records and family ties</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Connection to the He Crow line.</p></div></details>
+        <details><summary><strong>Mousseau line</strong><span class="descent-status unestablished">Direct descent unestablished</span></summary><div class="kinship-detail"><p><strong>Sources reviewed</strong> · Probate review in progress</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Kinship cluster documented in primary sources, with conflicting testimony about some family relationships.</p></div></details>
+      </div>
+      <p class="kinship-credit">Federal records originally retrieved from the National Archives (NARA) at Kansas City.</p>
     </div>
   </section>
 
