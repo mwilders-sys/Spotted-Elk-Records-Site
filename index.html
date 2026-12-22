@@ -492,6 +492,18 @@
   .kinship-detail p{margin:.25rem 0}
   .kinship-credit{color:var(--muted);margin:.75rem 0 0}
   @media(min-width:760px){.kinship-lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .fc-verdict.fc-contradicted{border-color:#e07d79;background:#39201f}
+  .fc-verdict.fc-contradicted strong{color:#ffaaa5}
+  .fc-contradicted .fc-meter-no{background:#ab302e;color:#fff;font-weight:700}
+  .fc-meter .fc-meter-no{background:#f8dbd9;color:#751e1c}
+  .fc-meter .fc-meter-yes{background:#d9eedc;color:#184c28}
+  .fc-meter .fc-meter-current{background:#e5e7eb;color:#242a31;border-color:#727a84!important;outline-color:#727a84}
+  .fc-contradicted .fc-meter .fc-meter-no{background:#ab302e;color:#fff}
+  .fc-verdict:not(.fc-contradicted){background:var(--surface-2);border-color:#727a84}
+  .fc-verdict:not(.fc-contradicted) strong{color:var(--ivory)}
+  .kinship-lines .descent-status.direct{color:#79dc92}
+  .kinship-lines .descent-status.contradicted{color:#ffa8a3}
+  .meter-key{font-size:.875rem}
 </style>
 </head>
 <body>
@@ -720,6 +732,7 @@
   <section id="claims" aria-labelledby="claims-h">
     <div class="wrap">
       <h2 id="claims-h">Disputed claims of direct descent</h2>
+      <p class="meter-key"><strong>Contradicted</strong> · records conflict with the specific link. <strong>Unestablished</strong> · the records reviewed leave the link unresolved. <strong>Substantiated</strong> · records support the link.</p>
       <p class="lede">Read the claim in the speaker’s own words where available, compare the family relationships, and examine the original records. Reported claims without a verified quotation are labeled as such.</p>
       <nav class="claim-jump" aria-label="Claim links"><a href="#fact-check-leonard">Claim #1 · Leonard Little Finger</a></nav>
       <div class="claims" id="claims-list"></div>
@@ -774,7 +787,7 @@
         <details><summary><strong>Garnier line</strong><span class="descent-status direct">Direct descent documented</span></summary><div class="kinship-detail"><p>Christine Garnier, Tiny Garnier, Madeline Garnier, Dirk Garnier</p><p><strong>Sources reviewed</strong> · Probate, estate, census, and land records</p><p><strong>Finding</strong> · Direct descent documented in primary sources.</p></div></details>
         <details><summary><strong>Running Eagle line</strong><span class="descent-status ">Research in progress</span></summary><div class="kinship-detail"><p>Matthew Running Eagle, Barney Running Eagle</p><p><strong>Sources reviewed</strong> · Research in progress</p><p><strong>Finding</strong> · Research in progress.</p><p>Closely related branch.</p></div></details>
         <details><summary><strong>He Crow line</strong><span class="descent-status unestablished">Direct descent unestablished</span></summary><div class="kinship-detail"><p>Mike He Crow</p><p><strong>Sources reviewed</strong> · Probate records, census records, and marriage timeline</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Independent line with later marital ties.</p></div></details>
-        <details><summary><strong>Pipe on Head / Lone Man / Broken Nose line</strong><span class="descent-status unestablished">Sources conflict with claim</span></summary><div class="kinship-detail"><p>Richard Broken Nose, Cedric Broken Nose</p><p><strong>Sources reviewed</strong> · Probate records, testimony, documentary and radio interviews, U.S. Park Service interviews, and Congressional Record attribution</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed; primary sources conflict with the public attribution.</p><p>Kinship cluster documented in primary sources, with conflicting testimony about some family relationships. The claimed direct link requires specific evidence.</p></div></details>
+        <details><summary><strong>Pipe on Head / Lone Man / Broken Nose line</strong><span class="descent-status contradicted">Sources conflict with claim</span></summary><div class="kinship-detail"><p>Richard Broken Nose, Cedric Broken Nose</p><p><strong>Sources reviewed</strong> · Probate records, testimony, documentary and radio interviews, U.S. Park Service interviews, and Congressional Record attribution</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed; primary sources conflict with the public attribution.</p><p>Kinship cluster documented in primary sources, with conflicting testimony about some family relationships. The claimed direct link requires specific evidence.</p></div></details>
         <details><summary><strong>W High Hawk line</strong><span class="descent-status unestablished">Direct descent unestablished</span></summary><div class="kinship-detail"><p><strong>Sources reviewed</strong> · Probate testimony and records</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Kinship cluster documented in primary sources, with conflicting testimony about some family relationships.</p></div></details>
         <details><summary><strong>Little Finger / Yellow Horse line</strong><span class="descent-status unestablished">Direct descent unestablished</span></summary><div class="kinship-detail"><p>Leonard Little Finger</p><p><strong>Sources reviewed</strong> · Probate records, census records, documentary and radio interviews, and U.S. Park Service interviews</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Independent documented line.</p></div></details>
         <details><summary><strong>Starr Comes Out line</strong><span class="descent-status unestablished">Direct descent unestablished</span></summary><div class="kinship-detail"><p>Frank Star Comes Out</p><p><strong>Sources reviewed</strong> · Marriage records and family ties</p><p><strong>Finding</strong> · Direct descent has not been established in the records reviewed.</p><p>Connection to the He Crow line.</p></div></details>
@@ -4937,9 +4950,9 @@
         <p style="margin:.3rem 0">The school dedication press release identified Leonard as a “great-great grandson of Sitanka, Chief Big Foot” and listed him as the press contact. <a href="https://irp.cdn-website.com/467e951e/files/uploaded/News_release_Sacred_Hoop_School.pdf#page=1">Read the original press release</a>. The same statement appears in the <a href="https://irp.cdn-website.com/467e951e/files/uploaded/2008_NEWSLETTER_MOL.pdf#page=12">August 2008 Mission of Love newsletter</a>.</p>
         <p class="pending" style="margin:.25rem 0;font-size:.85rem">The original Lakota Circle Village website snapshot has not yet been verified. <a href="https://web.archive.org/web/*/http://www.lakotacirclevillage.org/">Search archived website captures</a>.</p>
       </div></details>
-      <div class="fc-verdict"><span class="fc-meter-k">Truth meter</span><strong>Not substantiated</strong>
-        <div class="fc-meter" role="img" aria-label="Evidence assessment: Not substantiated. Other categories: contradicted and substantiated.">
-          <span class="fc-meter-no">Contradicted</span><span class="fc-meter-current">Not substantiated</span><span class="fc-meter-yes">Substantiated</span>
+      <div class="fc-verdict"><span class="fc-meter-k">Truth meter</span><strong>Unestablished in the records reviewed</strong>
+        <div class="fc-meter" role="img" aria-label="Evidence assessment: Unestablished in the records reviewed. Other categories: contradicted and substantiated.">
+          <span class="fc-meter-no">Contradicted</span><span class="fc-meter-current">Unestablished</span><span class="fc-meter-yes">Substantiated</span>
         </div><p>The probate records trace Leonard to Yellow Horse. On July 28, 1993, neither tribal enrollment office had located documentation establishing Leonard’s relationship to Chief Spotted Elk.</p></div>
       <details class="fc-collapse"><summary>1993 tribal enrollment findings</summary>
       <div class="fc-reasons fc-official">
@@ -5079,6 +5092,21 @@
       return '<li><button class="btn btn-ghost btn-sm fc-doc" data-record="'+esc(id)+'" data-page="'+page+'">'+txt(r.title)+' · page '+page+'<span>Open record →</span></button><p>'+txt(scan.lookFor||scan.caption||'')+'</p></li>';
     }).join('')+'</ul>';
   }
+  function descentVerdict(person) {
+    if (["Frank Star Comes Out", "Francis He Crow", "Mike He Crow"].includes(person)) {
+      return {
+        scope: "descent through John Weasel Bear",
+        finding: "Louisa’s probate testimony names He Crow as Jackson’s father. John Weasel Bear married Louisa later and was Jackson’s stepfather."
+      };
+    }
+    if (["James Pipe on Head", "Richard Broken Nose", "Cedric Broken Nose"].includes(person)) {
+      return {
+        scope: "Chief Spotted Elk as James Pipe on Head’s grandfather",
+        finding: "The Lone Man estate correspondence names John Lone Man as James’s father. That conflicts with the asserted paternal link. On the maternal side, the Spotted Elk Tiwahe’s reading of the probate testimony identifies Lucinda’s father as Turtle Bear."
+      };
+    }
+    return null;
+  }
   function renderClaims() {
     let number=0;
     const nav=[];
@@ -5099,6 +5127,7 @@
       const claimLabel=c.person==="James Pipe on Head"?"Published survivor statement · paraphrased":
         c.person==="Lucinda Pipe on Head"?"1920 archival statement · paraphrased":"Reported claim · exact quotation not verified";
       const summary=txt(branch.short||c.recordSays);
+      const contradiction = descentVerdict(c.person);
       let html='<article class="claim fact-check" id="dispute-'+i+'" aria-labelledby="claim-'+i+'"><h3 id="claim-'+i+'">'+txt(title)+'</h3>';
       if(related) html+='<p class="claim-k">Related kinship question</p><p>'+summary+'</p>';
       else {
@@ -5110,9 +5139,18 @@
           if(c.person==="James Pipe on Head") html+='<cite><button class="fc-text-link" data-record="mcgregor-james-pipe-on-head" data-page="1">Read his published statement →</button></cite>';
           html+='</div>';
         }
-        html+='<div class="fc-verdict"><span class="fc-meter-k">Truth meter · '+(c.person==="Lucinda Pipe on Head"?'claimed kinship':'claimed direct descent')+'</span><strong>Not substantiated</strong><div class="fc-meter" role="img" aria-label="Evidence assessment: Not substantiated. Other categories: contradicted and substantiated."><span class="fc-meter-no">Contradicted</span><span class="fc-meter-current">Not substantiated</span><span class="fc-meter-yes">Substantiated</span></div><p>'+summary+'</p></div>';
+        if (contradiction) {
+          html += `<div class="fc-verdict fc-contradicted">
+            <span class="fc-meter-k">Truth meter · ${esc(contradiction.scope)}</span>
+            <strong>Contradicted by the records</strong>
+            <div class="fc-meter" aria-hidden="true"><span class="fc-meter-no">Contradicted</span><span>Unestablished</span><span class="fc-meter-yes">Substantiated</span></div>
+            <p>${txt(contradiction.finding)}</p>
+          </div>`;
+        } else {
+          html+='<div class="fc-verdict"><span class="fc-meter-k">Truth meter · '+(c.person==="Lucinda Pipe on Head"?'claimed kinship':'claimed direct descent')+'</span><strong>Unestablished in the records reviewed</strong><div class="fc-meter" role="img" aria-label="Evidence assessment: Unestablished in the records reviewed. Other categories: contradicted and substantiated."><span class="fc-meter-no">Contradicted</span><span class="fc-meter-current">Unestablished</span><span class="fc-meter-yes">Substantiated</span></div><p>'+summary+'</p></div>';
+        }
       }
-      html+=collapseClaim(related?'What the records say':'Why the claim is not substantiated','<p>'+txt(c.recordSays)+'</p>'+(c.profileLink?'<a href="#'+esc(c.profileLink)+'">Compare the three accounts</a>':''));
+      html+=collapseClaim(related || contradiction ? 'What the records say' : 'Why the claim is not substantiated','<p>'+txt(c.recordSays)+'</p>'+(c.profileLink?'<a href="#'+esc(c.profileLink)+'">Compare the three accounts</a>':''));
       if(c.person==="Lucinda Pipe on Head") {
         html+=collapseClaim('Whose testimony was published',
           '<p>McGregor’s volume includes accounts from James Pipe on Head and John Little Finger. The Spotted Elk Tiwahe’s review found a photograph of Jennie Running Eagle in McGregor’s book and identified her statement as missing from the published text. A possible connection between Jennie Running Eagle and Calvin Spotted Elk’s family is still under investigation. Matthew and Barney showed Michelle Wilder their handwritten family trees in 2010. The trees lacked Bureau of Indian Affairs (BIA) certification. She does not have copies, and the exact relationship remains unresolved.</p>'+
