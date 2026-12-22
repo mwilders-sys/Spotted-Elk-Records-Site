@@ -387,7 +387,14 @@
 
   /* Disputed-claims visual comparison */
   #claims{scroll-margin-top:4rem}
-  #claims .claims{gap:1rem}
+  #claims .claims{gap:.45rem}
+  #claims .claim.fact-check{padding:0}
+  .claim-entry>summary{cursor:pointer;padding:.7rem 1rem}
+  .claim-entry>summary h3{display:inline;margin:0;font-size:1rem}
+  .claim-entry>summary span{margin-left:.65rem;font-size:.82rem}
+  .claim-entry-body{padding:.15rem 1rem 1rem}
+  @media (max-width:560px){.claim-entry>summary span{display:block;margin:.2rem 0 0 1rem}}
+  @media print{.claim-entry>summary{list-style:none}.claim-entry>summary span{display:none}.claim-entry:not([open])::details-content{content-visibility:visible;height:auto}}
   .fc-compare{grid-template-columns:minmax(0, .85fr) minmax(0, 1.65fr);gap:.85rem}
   .fc-panel{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:.8rem;min-width:0}
   .fc-panel h4{margin:0 0 .6rem;text-align:center;font-size:1rem}
@@ -5261,6 +5268,27 @@
       target.append(details);
       details.addEventListener('toggle', () => { if (details.open) requestAnimationFrame(drawAll); });
     });
+    $('#claims-list').querySelectorAll('.fact-check').forEach(claim => {
+      const heading = claim.querySelector('h3');
+      const verdict = claim.querySelector('.fc-verdict > strong');
+      const details = document.createElement('details');
+      details.className = 'claim-entry';
+      const summary = document.createElement('summary');
+      summary.append(heading);
+      if (verdict) {
+        const status = document.createElement('span');
+        const label = verdict.textContent;
+        status.className = 'descent-status ' + (label.startsWith('Contradicted') ? 'contradicted' : 'unestablished');
+        status.textContent = label;
+        summary.append(status);
+      }
+      const body = document.createElement('div');
+      body.className = 'claim-entry-body';
+      body.append(...claim.childNodes);
+      details.append(summary, body);
+      claim.append(details);
+      details.addEventListener('toggle', () => { if (details.open) requestAnimationFrame(drawAll); });
+    });
     const wrap = $('#related-charts')?.closest('.family-records');
     if (wrap) wrap.hidden = !($('#related-charts').children.length || $('#family-profiles').children.length);
   }
@@ -5570,7 +5598,7 @@
   function revealProfile() {
     const profile = document.getElementById(location.hash.slice(1));
     if (!profile) return;
-    let details = profile.closest('details');
+    let details = profile.querySelector(':scope > .claim-entry') || profile.closest('details');
     while (details) { details.open = true; details = details.parentElement?.closest('details'); }
     if (profile.id === 'historical-note') requestAnimationFrame(() => profile.scrollIntoView({ block: 'start' }));
     if (location.hash.startsWith('#profile-') || profile.closest('.fc-full-charts, .direct-extra')) requestAnimationFrame(() => { drawAll(); profile.scrollIntoView({ block: 'start' }); });
