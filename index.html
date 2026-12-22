@@ -350,9 +350,16 @@
   .fc-meter-k{display:block;font:600 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
   .fc-meter{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:3px;margin:.75rem 0 .35rem}
   .fc-meter>span{border-radius:4px;padding:.48rem .2rem;font:600 clamp(.63rem,1.35vw,.8rem) var(--sans);text-align:center;line-height:1.25;border-top:4px solid}
-  .fc-meter-no{background:var(--bg);border-color:#a84d49!important;color:var(--muted)}
-  .fc-meter-yes{background:var(--bg);border-color:#618663!important;color:var(--muted)}
-  .fc-meter-current{background:#e8c176;color:#241b0c;border-color:#a77928!important;outline:2px solid #a77928;outline-offset:1px}
+  .fc-meter>span{background:var(--bg);color:var(--muted)}
+  .fc-meter .fc-meter-no{border-color:#9d6b68}
+  .fc-meter>span:nth-child(2){border-color:#a08b57}
+  .fc-meter .fc-meter-yes{border-color:#6d8f72}
+  .fc-meter .fc-meter-current{outline:1px solid currentColor;outline-offset:1px}
+  .fc-meter .fc-meter-no.fc-meter-current{background:#c99f9a;color:#422522}
+  .fc-meter .fc-meter-current:nth-child(2){background:#cbb982;color:#342c16}
+  .fc-meter .fc-meter-yes.fc-meter-current{background:#a4ba9a;color:#243624}
+  .lineage-meter{max-width:32rem;margin:.55rem 0 .8rem}
+  .lineage-meter .fc-meter{margin:.35rem 0 0}
   .fc-collapse{border-bottom:1px solid var(--line);margin:0;padding:.25rem 0}
   .fc-collapse>summary{color:var(--gold);font-weight:600;font-size:.92rem;cursor:pointer;padding:.55rem .1rem;line-height:1.4}
   .fc-collapse[open]>summary{margin-bottom:.5rem}
@@ -497,7 +504,6 @@
   .kinship-lines .descent-status.direct{color:#79dc92}
   .kinship-lines .descent-status.contradicted{color:#ffa8a3}
   .meter-key{font-size:.875rem}
-  .fc-meter .fc-meter-no.fc-meter-current{background:#e3b9b6;color:#4e2220;border-color:#a66b67!important;outline-color:#a66b67}
 </style>
 </head>
 <body>
@@ -585,6 +591,12 @@
           </div>
           <section class="calvin-evidence" id="calvin-spotted-elk-evidence" aria-labelledby="calvin-evidence-h">
             <h3 id="calvin-evidence-h">Calvin Spotted Elk · evidence of direct descent</h3>
+            <div class="lineage-meter">
+              <strong>Direct descent documented</strong>
+              <div class="fc-meter" aria-hidden="true">
+                <span class="fc-meter-no">Contradicted</span><span>Unestablished</span><span class="fc-meter-yes fc-meter-current">Substantiated</span>
+              </div>
+            </div>
             <p class="lineage-statement">Family line: Chief Spotted Elk → Richard “Dick” Spotted Elk → Jasper Sr. → Jasper Jr. → Calvin Spotted Elk → Lillienne (Lily) Spotted Elk.</p>
             <p class="lineage-note">The treaty establishes band identity; the family chart and recognition records address descent. The other records corroborate the family group.</p>
             <details class="fc-collapse">
