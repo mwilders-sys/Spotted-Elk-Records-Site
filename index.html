@@ -484,6 +484,8 @@
 
   .fc-official>div{border-color:var(--gold);border-top:3px solid var(--gold)}
   #book{scroll-margin-top:4.25rem}
+  #claim-record-menu{width:100%;min-width:0}
+  #claim-record-select{max-width:100%;width:100%;font:inherit}
   .book-header{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-bottom:.5rem}
   #record-return:not([hidden]){display:inline-flex;margin-bottom:0}
   .book-title{font-size:.94rem;font-weight:600;line-height:1.3;margin:.15rem 0;width:100%;color:var(--ivory)}
@@ -946,6 +948,10 @@
           <div class="book-header">
             <a id="record-return" class="btn btn-ghost btn-sm" href="#viewer-browse">← Back to record list</a>
             <a class="btn btn-ghost btn-sm" href="#viewer-browse">Browse records</a>
+            <div id="claim-record-menu" hidden>
+              <label for="claim-record-select" id="claim-record-label">Supporting records</label>
+              <select id="claim-record-select"></select>
+            </div>
             <p id="book-title" class="book-title" aria-live="polite"></p>
             <div id="record-source-links" class="record-source-links" hidden></div>
           </div>
@@ -5369,7 +5375,7 @@
         shortcut.className = 'btn btn-ghost btn-sm';
         shortcut.dataset.record = firstRecord.dataset.record;
         shortcut.dataset.page = firstRecord.dataset.page || '1';
-        shortcut.textContent = 'View supporting record';
+        shortcut.textContent = 'Browse supporting records';
         const record = recordById(firstRecord.dataset.record);
         if (record) shortcut.title = record.title;
         actions.prepend(shortcut);
@@ -5584,6 +5590,9 @@
     const pg = rec.pages[page - 1] || {};
 
     $('#rec-select').value = rec.id;
+    const claimRecords = $('#claim-record-select');
+    claimRecords.value = hashFor(rec.id, page);
+    if (claimRecords.selectedIndex < 0) claimRecords.selectedIndex = 0;
     $('#reader-families').querySelectorAll('a').forEach(link => {
       if (link.hash === hashFor(rec.id, 1)) {
         link.setAttribute('aria-current', 'true');
@@ -5691,9 +5700,54 @@
     target ||= $('#reader .viewer-layout');
     const reader = $('#record-reader');
     if (reader.parentElement !== target) target.append(reader);
+    if (target !== $('#claims-viewer')) $('#claim-record-menu').hidden = true;
   }
+  function renderClaimRecordMenu(control) {
+    const claim = control.closest('.fact-check') ||
+      (control.closest('#chart-view') && chartOpener?.closest('.fact-check'));
+    const menu = $('#claim-record-menu'), select = $('#claim-record-select');
+    select.replaceChildren(new Option('Choose a record', ''));
+    menu.hidden = true;
+    if (!claim) return;
+    const controls = new Set([
+      ...claim.querySelectorAll('.fc-evidence [data-record]'),
+      ...claim.querySelectorAll('[data-record], a[href^="#record/"]')
+    ]);
+    if (control.closest('#chart-view')) {
+      for (const item of $('#chart-content').querySelectorAll('[data-record], a[href^="#record/"]')) controls.add(item);
+    }
+    const entries = new Set();
+    for (const item of controls) {
+      const match = item.getAttribute('href')?.match(/^#record\/([^/]+)\/(\d+)$/);
+      const id = item.dataset.record || match?.[1];
+      const page = Number(item.dataset.page || match?.[2] || 1);
+      const record = recordById(id), scan = record?.pages[page - 1];
+      if (!scan) continue;
+      const key = hashFor(id, page);
+      if (entries.has(key)) continue;
+      entries.add(key);
+      const caption = record.pages.length > 1 && scan.caption ? ' · '+scan.caption : '';
+      select.add(new Option(record.title+caption, key));
+    }
+    const name = claim.querySelector('.claim-entry > summary h3').textContent.replace(/^Claim #\d+ · /,'');
+    $('#claim-record-label').textContent = 'Supporting records · '+name;
+    menu.hidden = !entries.size;
+  }
+
+  $('#claim-record-select').onchange = event => {
+    const match = event.currentTarget.value.match(/^#record\/([^/]+)\/(\d+)$/);
+    if (!match) return;
+    show(decodeURIComponent(match[1]), Number(match[2]));
+    $('#viewport').scrollTop = 0;
+    $('#viewport').scrollLeft = 0;
+  };
+
   function placeReaderFor(control) {
-    if (control.closest('#claims')) placeRecordReader($('#claims-viewer'));
+    if (control.closest('#record-reader')) return;
+    if (control.closest('#claims')) {
+      placeRecordReader($('#claims-viewer'));
+      renderClaimRecordMenu(control);
+    }
     else if (control.closest('#direct-line')) placeRecordReader($('#direct-records-viewer'));
     else placeRecordReader();
   }
