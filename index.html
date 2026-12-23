@@ -5273,7 +5273,7 @@
         if(c.claimQuote){
           html+='<h4>'+txt(c.claimQuoteLabel)+'</h4><blockquote class="fc-quote">“'+txt(c.claimQuote)+'”<cite>'+txt(c.claimCitation)+' <a href="'+esc(c.claimUrl)+'">'+txt(c.claimLinkLabel)+'</a>.</cite></blockquote>';
         }else{
-          html+='<p class="claim-k">'+claimLabel+'</p><div class="fc-quote">'+txt(c.claim);
+          html+='<h4>'+claimLabel+'</h4><div class="fc-quote">'+txt(c.claim);
           if(c.person==="Lucinda Pipe on Head") html+='<cite><button class="fc-text-link" data-record="lucinda-mclaughlin-1920" data-page="1">Read Lucinda’s 1920 statement excerpt →</button></cite>';
           if(c.person==="James Pipe on Head") html+='<cite><button class="fc-text-link" data-record="mcgregor-james-pipe-on-head" data-page="1">Read his published statement →</button></cite>';
           html+='</div>';
@@ -5289,18 +5289,21 @@
           html+='<div class="fc-verdict"><span class="fc-meter-k">Truth meter · '+(c.person==="Lucinda Pipe on Head"?'claimed kinship':'claimed direct descent')+'</span><strong>Unestablished in the records reviewed</strong><div class="fc-meter" role="img" aria-label="Evidence assessment: Unestablished in the records reviewed. Other categories: contradicted and substantiated."><span class="fc-meter-no">Contradicted</span><span class="fc-meter-current">Unestablished</span><span class="fc-meter-yes">Substantiated</span></div><p>'+summary+'</p></div>';
         }
       }
-      html+=collapseClaim(related || contradiction ? 'What the records say' : 'Why the claim is not substantiated','<p>'+txt(c.recordSays)+'</p>'+(c.profileLink?'<a href="#'+esc(c.profileLink)+'">Compare the three accounts</a>':''));
+      if(branch.chart){
+        const comparison=branch.line?'<div class="fc-reasons"><div><strong>Family identified in records and research</strong><p>'+txt(branch.line)+'</p></div><div><strong>Unestablished connection</strong><p>'+txt(branch.gap)+'</p></div></div>':'';
+        html+=collapseClaim('Compare the claimed and documented family relationships',comparison+'<p><a href="#family-'+branch.chart+'" data-chart-view="family-'+branch.chart+'">Open family charts in viewer →</a></p>');
+      }
+      html+=collapseClaim(related ? 'What the records say' : 'What the testimony and records say','<p>'+txt(c.recordSays)+'</p>'+(c.profileLink?'<a href="#'+esc(c.profileLink)+'">Compare the three accounts</a>':''));
       if(c.person==="Lucinda Pipe on Head") {
         html+=collapseClaim('Whose testimony was published',
           '<p>McGregor’s volume includes accounts from James Pipe on Head and John Little Finger. The Spotted Elk Tiwahe’s review found a photograph of Jennie Running Eagle in McGregor’s book and identified her statement as missing from the published text. A possible connection between Jennie Running Eagle and Calvin Spotted Elk’s family is still under investigation. Matthew and Barney showed Michelle Wilder their handwritten family trees in 2010. The trees lacked Bureau of Indian Affairs (BIA) certification. She does not have copies, and the exact relationship remains unresolved.</p>'+
           '<p>The family’s research also asks how fully the published volume represents Standing Rock descendants and other traditional Lakota families. The original statements and the published accounts are the basis for that comparison.</p>');
       }
-      if(branch.chart){
-        const comparison=branch.line?'<div class="fc-reasons"><div><strong>Family identified in records and research</strong><p>'+txt(branch.line)+'</p></div><div><strong>Unestablished connection</strong><p>'+txt(branch.gap)+'</p></div></div>':'';
-        html+=collapseClaim('Family relationships and charts',comparison+'<p><a href="#family-'+branch.chart+'" data-chart-view="family-'+branch.chart+'">Open family charts in viewer →</a></p>');
-      }
+      const records = claimRecordList(c,branch);
+      const count = (records.match(/data-record=/g) || []).length;
+      const documentsLabel = count ? 'Supporting documents ('+count+(count===1?' record link)':' record links)') : 'Supporting documents';
+      html+=collapseClaim(documentsLabel,'<p>'+txt(c.source)+'</p>'+(c.sourceUrl?'<a href="'+esc(c.sourceUrl)+'">Read the original source</a>':'')+records);
       html+=collapseClaim(related?'Where to look':'Where the claim appeared in public',c.appeared.split("\n").map(line=>'<p>'+txt(line)+'</p>').join('')+(/^https?:\/\//i.test(c.claimUrl||'')?'<a href="'+esc(c.claimUrl)+'">'+esc(c.claimLinkLabel||'Read the public claim')+'</a>':'')+(c.additionalClaimSource?'<p><a href="'+esc(c.additionalClaimSource.url)+'">'+esc(c.additionalClaimSource.label)+'</a></p>':''));
-      html+=collapseClaim('Supporting documents','<p>'+txt(c.source)+'</p>'+(c.sourceUrl?'<a href="'+esc(c.sourceUrl)+'">Read the original source</a>':'')+claimRecordList(c,branch));
       if(!related) html+='<p class="fc-scope">This assessment concerns the claimed genealogical relationship only, not tribal identity or cultural affiliation.</p>';
       return html+'</article>';
     }).join('');
