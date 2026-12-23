@@ -392,19 +392,27 @@
 
 
   /* Disputed-claims visual comparison */
-  #claims{scroll-margin-top:4rem}
+  #claims,#claims-h{scroll-margin-top:6.5rem}
   #claims .claims{gap:.45rem;min-width:0}
   .claims-workspace{display:grid;gap:1rem;align-items:start}
   #claims-viewer{min-width:0}
-  .claims-viewer-hint{color:var(--muted);margin:0;padding:1rem;border:1px solid var(--line);border-radius:var(--radius)}
-  #claims-viewer .reader{grid-template-columns:minmax(0,1fr)}
+  #claims-viewer:not(:has(#record-reader, #chart-view:not([hidden]))){display:none}
+  .claim-actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.4rem;margin:.65rem 0}
+  .claim-chart-details{flex:1 1 100%;min-width:0}
+  #claims .meter-key{margin:.4rem 0 .7rem}
+  #claims .meter-key summary{color:var(--gold);cursor:pointer}
+  #claims .meter-key p{max-width:68ch;margin:.35rem 0}
+  .topnav a:focus-visible,.claim-actions button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   #claims-viewer .book{min-width:0}
-  #claims-viewer .viewport{height:min(50vh,32rem)}
+  #direct-records-viewer,#claims-viewer{min-width:0;scroll-margin-top:6rem}
+  #direct-records-viewer:not(:has(#record-reader)){display:none}
+  #direct-records-viewer{margin-top:1.25rem}
+  .section-book-heading{font-size:1.15rem;margin:0 0 .55rem}
+  #claims-viewer:not(:has(#record-reader))>.section-book-heading{display:none}
+  #direct-records-viewer #book,#claims-viewer #book,#chart-view{scroll-margin-top:6rem}
   @media(min-width:950px){
-    .claims-workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
-    #claims-viewer{position:sticky;top:4.5rem;max-height:calc(100vh - 5rem);overflow:auto}
+    #claims #claims-list:not(:has(.claim-entry[open])){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.25rem}
   }
-  @media(max-width:949px){.claims-viewer-hint{display:none}}
   #claims .claim.fact-check{padding:0}
   .claim-entry>summary{cursor:pointer;padding:.5rem .15rem;font:600 .9rem/1.35 var(--sans)}
   #claims .claim-entry>summary h3{display:inline;margin:0;font:inherit}
@@ -412,7 +420,7 @@
   #claims .claim-entry>summary .contradicted{color:#c99f9a}
   #claims .claim-entry>summary .unestablished{color:#cbb982}
   @media print{#claims .claim-entry>summary .contradicted{color:#793c37}#claims .claim-entry>summary .unestablished{color:#6b551f}}
-  #claims #claims-list .claim.fact-check{padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+  #claims #claims-list .claim.fact-check{scroll-margin-top:6.5rem;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
   #claims-list{gap:0}
   #browse-families h2,#claims h2,#kinship h2{font-size:clamp(1.45rem,3vw,1.9rem)}
   #browse-families .family-jump a{font:600 .9rem/1.4 var(--sans)}
@@ -718,6 +726,9 @@
           </details>
         </div>
       </div>
+      <aside id="direct-records-viewer" aria-labelledby="direct-book-heading">
+        <h3 id="direct-book-heading" class="section-book-heading">Spotted Elk family records</h3>
+      </aside>
     </div>
   </section>
 
@@ -852,7 +863,7 @@
   <section id="claims" aria-labelledby="claims-h">
     <div class="wrap">
       <h2 id="claims-h">Disputed claims of direct descent</h2>
-      <p class="meter-key"><strong>Contradicted</strong> · records conflict with the specific link. <strong>Unestablished</strong> · the records reviewed leave the link unresolved. <strong>Substantiated</strong> · records support the link.</p>
+      <details class="meter-key"><summary>How to read the Truth Meter</summary><p><strong>Contradicted</strong> · records conflict with the specific link. <strong>Unestablished</strong> · the records reviewed leave the link unresolved. <strong>Substantiated</strong> · records support the link.</p></details>
       <p class="lede">Read the claim in the speaker’s own words where available, compare the family relationships, and examine the original records. Reported claims without a verified quotation are labeled as such.</p>
       <div class="claim-jump">
         <label for="claim-select">Jump to a claim</label>
@@ -862,11 +873,11 @@
       <div class="claims-workspace">
         <div class="claims" id="claims-list"></div>
         <aside id="claims-viewer" aria-label="Claim documents and charts">
+          <h3 class="section-book-heading">Disputed claims records</h3>
           <div id="chart-view" hidden>
             <button type="button" class="btn btn-ghost btn-sm" id="chart-return">← Back to claim</button>
             <div id="chart-content"></div>
           </div>
-          <p class="claims-viewer-hint">Open a supporting document or family chart to view it here.</p>
         </aside>
       </div>
       <div id="claim-attribution-pending"></div>
@@ -5315,12 +5326,12 @@
       const details = document.createElement('details');
       details.className = 'fc-full-charts';
       const summary = document.createElement('summary');
-      summary.textContent = 'Full family charts and records · ' + DATA.familyGroups[key];
+      summary.textContent = 'Family chart and records · ' + DATA.familyGroups[key];
       const openChart = document.createElement('button');
       openChart.type = 'button';
       openChart.className = 'btn btn-ghost btn-sm';
       openChart.dataset.chartView = chart.id;
-      openChart.textContent = 'Open in viewer →';
+      openChart.textContent = 'Open chart in viewer';
       details.append(summary, openChart, chart);
       target.append(details);
       details.addEventListener('toggle', () => { if (details.open) requestAnimationFrame(drawAll); });
@@ -5344,10 +5355,35 @@
       body.append(...claim.childNodes);
       const meter = body.querySelector('.fc-verdict');
       if (meter) body.prepend(meter);
+      const actions = document.createElement('div');
+      actions.className = 'claim-actions';
+      actions.append(...body.querySelectorAll(':scope > .fc-full-charts'));
+      for (const nested of actions.querySelectorAll('.fc-full-charts')) nested.classList.add('claim-chart-details');
+      const firstRecord = body.querySelector('[data-record]:not([disabled])');
+      if (firstRecord) {
+        const shortcut = document.createElement('button');
+        shortcut.type = 'button';
+        shortcut.className = 'btn btn-ghost btn-sm';
+        shortcut.dataset.record = firstRecord.dataset.record;
+        shortcut.dataset.page = firstRecord.dataset.page || '1';
+        shortcut.textContent = 'View supporting record';
+        const record = recordById(firstRecord.dataset.record);
+        if (record) shortcut.title = record.title;
+        actions.prepend(shortcut);
+      }
+      if (actions.childElementCount) {
+        const result = meter?.querySelector('.fc-meter');
+        if (result) result.after(actions);
+        else body.prepend(actions);
+      }
       details.append(summary, body);
       claim.append(details);
       details.addEventListener('toggle', () => {
-        if (!details.open) return;
+        if (!details.open) {
+          if (details.contains(chartOpener)) returnChartToClaim();
+          if (details.contains(recordOpener) && $('#record-reader').closest('#claims-viewer')) placeRecordReader();
+          return;
+        }
         $('#claims-list').querySelectorAll('.claim-entry[open]').forEach(other => {
           if (other !== details) other.open = false;
         });
@@ -5643,20 +5679,20 @@
     viewport.scrollTop = 0;
     viewport.scrollLeft = 0;
     requestAnimationFrame(() => {
-      if (!$('#record-reader').closest('#claims-viewer') || !matchMedia('(min-width: 950px)').matches) {
-        $('#book').scrollIntoView({ block: 'start', behavior: 'instant' });
-      } else {
-        $('#claims-viewer').scrollTop = 0;
-      }
+      $('#book').scrollIntoView({ block: 'start', behavior: 'instant' });
       $('#book').focus({ preventScroll: true });
     });
   }
-  function placeRecordReader(besideClaims) {
-    if (besideClaims) chartView.hidden = true;
-    const target = besideClaims ? $('#claims-viewer') : $('#reader .viewer-layout');
+  function placeRecordReader(target = $('#reader .viewer-layout')) {
+    if (target === $('#claims-viewer')) chartView.hidden = true;
+    target ||= $('#reader .viewer-layout');
     const reader = $('#record-reader');
     if (reader.parentElement !== target) target.append(reader);
-    $('.claims-viewer-hint').hidden = besideClaims;
+  }
+  function placeReaderFor(control) {
+    if (control.closest('#claims')) placeRecordReader($('#claims-viewer'));
+    else if (control.closest('#direct-line')) placeRecordReader($('#direct-records-viewer'));
+    else placeRecordReader();
   }
   function openRecord(rid, page) {
     const dir = rid === state.rid ? Math.sign(page - state.page) : 1;
@@ -5704,13 +5740,13 @@
     returnChartToClaim();
     const chart = document.getElementById(control.dataset.chartView);
     if (!chart) return;
+
     chartMarker = document.createComment('Family chart position');
     chart.before(chartMarker);
     chartOpener = control;
     $('#chart-content').append(chart);
     chartView.hidden = false;
-    placeRecordReader(false);
-    $('.claims-viewer-hint').hidden = true;
+    placeRecordReader();
     $('#claims-viewer').scrollTop = 0;
     requestAnimationFrame(() => {
       drawAll();
@@ -5721,7 +5757,6 @@
 
   $('#chart-return').onclick = () => {
     returnChartToClaim();
-    $('.claims-viewer-hint').hidden = false;
     revealRecordOpener(chartOpener);
     requestAnimationFrame(() => {
       chartOpener?.scrollIntoView({ block: 'center' });
@@ -5767,7 +5802,7 @@
     if (browse) {
       setRecordReturn();
       returnChartToClaim();
-      placeRecordReader(false);
+      placeRecordReader();
       if (browse.hash === '#viewer-browse') $('#viewer-browse').open = true;
     }
     const t = e.target.closest('[data-record]');
@@ -5776,7 +5811,7 @@
       setRecordReturn(t);
       $('#record-search').value = '';
       renderReaderSelect();
-      placeRecordReader(Boolean(t.closest('#claims')) || Boolean(t.closest('#claims-viewer')));
+      placeReaderFor(t);
       openRecord(t.dataset.record, +t.dataset.page);
       return;
     }
@@ -5787,7 +5822,7 @@
         e.preventDefault();
         const rid = decodeURIComponent(m[1]);
         setRecordReturn(link);
-        placeRecordReader(Boolean(link.closest('#claims, #claims-viewer')));
+        placeReaderFor(link);
         if (Object.hasOwn(blackEagleCensusPages, rid)) openRecord('straw-woman-horse-woman-census', blackEagleCensusPages[rid]);
         else openRecord(rid, +m[2]);
         return;
@@ -5805,7 +5840,7 @@
   $('#rec-select').onchange = e => {
     if (!e.target.value) return;
     setRecordReturn(e.target);
-    placeRecordReader(false);
+    placeRecordReader();
     openRecord(e.target.value, 1);
   };
   function revealRecordOpener(opener) {
@@ -5824,10 +5859,12 @@
     const opener = recordOpener?.isConnected ? recordOpener : target;
     if (opener === $('#viewer-browse')) opener.open = true;
     if (opener.closest('#chart-view')) {
-      placeRecordReader(false);
+      placeRecordReader();
       chartView.hidden = false;
-      $('.claims-viewer-hint').hidden = true;
       requestAnimationFrame(drawAll);
+    } else if ($('#record-reader').closest('#claims-viewer, #direct-records-viewer')) {
+      returnChartToClaim();
+      placeRecordReader();
     }
     revealRecordOpener(opener);
     history.replaceState(null, '', back.hash);
@@ -5854,14 +5891,14 @@
     if (fromHash()) {
       setRecordReturn();
       returnChartToClaim();
-      placeRecordReader(false);
+      placeRecordReader();
       focusRecord();
     }
     else {
       if (['#reader', '#viewer-browse'].includes(location.hash)) {
         setRecordReturn();
         returnChartToClaim();
-        placeRecordReader(false);
+        placeRecordReader();
         if (location.hash === '#viewer-browse') $('#viewer-browse').open = true;
       }
       revealProfile();
@@ -5907,7 +5944,7 @@
 
   function renderAll() {
     returnChartToClaim();
-    placeRecordReader(false);
+    placeRecordReader();
     setRecordReturn();
     document.querySelectorAll('[data-bind="credit"]').forEach(el => el.textContent = DATA.credit);
     renderComparison(); renderProfiles(); renderCharts(); renderClaims(); placeDisputeCharts(); renderReaderSelect();
